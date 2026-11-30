@@ -1,0 +1,14 @@
+{
+  "slug": "erdos827-sensor-geometry",
+  "domain": "math",
+  "title": "Zero Duplicate Signals: Tightening Erdős Problem #827",
+  "subtitle": "2,559 lines of Lean 4 closing a real published gap in 37-point planar geometry",
+  "problemId": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R2",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/126165",
+  "lines": 2559,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 19,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/19",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
