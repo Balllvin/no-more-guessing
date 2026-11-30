@@ -1,0 +1,22 @@
+{
+  "id": "cubic-lattice-saw-connective-constant",
+  "title": "Connective constant of self-avoiding walks on the simple cubic lattice",
+  "statement": "Let $c_n$ be the number of $n$-step self-avoiding walks on the simple cubic lattice $\\mathbb Z^3$ (nearest-neighbour edges) that start at the origin, that is, sequences of distinct vertices $\\omega_0=0,\\omega_1,\\dots,\\omega_n$ with $\\|\\omega_{i+1}-\\omega_i\\|_1=1$ for every $i$. Walks are counted with their direction, not up to symmetry: $c_1=6$, $c_2=30$, $c_3=150$, $c_4=726$. Because $c_{m+n}\\le c_m c_n$, the limit\n\n$$\\mu_3=\\lim_{n\\to\\infty} c_n^{1/n}=\\inf_{n\\ge1} c_n^{1/n}$$\n\nexists (Hammersley and Morton, 1954), and $3\\le\\mu_3\\le5$ trivially. It is the connective constant of $\\mathbb Z^3$: the exponential growth rate of the number of conformations of a linear polymer in a good solvent on the cubic lattice, and $1/\\mu_3$ is the critical fugacity of the self-avoiding walk generating function.\n\n**Question.** Determine $\\mu_3$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $\\mu_3$ lies in an interval $[a,b]$ with rational endpoints, where progress means $a$ above, or $b$ below, every bound listed under why it is open.",
+  "why_open": "He (Upper bounds for the connective constant of weighted self-avoiding walks, J. Phys. A 58 (2025) 505003, arXiv 2508.01993, Section 1) writes that the exact value of the connective constant has been determined only in a minimal number of cases, such as the honeycomb lattice (Duminil-Copin and Smirnov), and that for other lattices the study is primarily limited to approximation methods and rigorous bounds. Kim and Pinna (arXiv 2509.04568, 2025, Section 1, a preprint) give the state of the art for the cubic lattice as $4.57213\\le\\mu_3\\le4.73871$.\n\nBest proved bounds: lower $\\mu_3\\ge4.572140$ (Hara, Slade and Sokal, J. Stat. Phys. 72 (1993) 479, erratum 78 (1995) 1187, by loop erasure and restoration, without enumeration); upper $\\mu_3\\le4.7387$ (P\u00f6nitz and Tittmann, Electron. J. Combin. 7 (2000) R21, finite automata counting walks with finite memory). An abstract of MacDonald et al. (J. Phys. A 33 (2000) 5973) announces $\\mu_3\\lt4.7114$; Clisby, Liang and Slade (J. Phys. A 40 (2007) 10973, final remarks on the connective constant) state that this claim is erroneous, as $c_{26}$ only gives $4.7626$ with that method, so $4.7387$ stands.\n\nThe best numerical estimate is $\\mu_3\\approx4.684039931(27)$ (Clisby, J. Phys. A 46 (2013) 245001, pivot algorithm), about 2.4% above the lower bound and 1.2% below the upper bound. It is an estimate, not a proof, and no closed form is conjectured. The crowdsourced optimization-constants page lists only the square lattice (38a), so no unrefereed claim on $\\mu_3$ is recorded there.",
+  "references": [
+    "https://arxiv.org/abs/2508.01993",
+    "https://arxiv.org/abs/2509.04568",
+    "https://arxiv.org/abs/hep-lat/9302003",
+    "https://doi.org/10.37236/1499",
+    "https://personal.math.ubc.ca/~slade/se.pdf",
+    "https://arxiv.org/abs/1302.2106"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "certified",
+  "verify_note": "run.py prints an interval proved to contain $\\mu_3$, e.g. an upper bound from a finite-memory walk automaton or Alm's transfer matrix, or a lower bound from bridges or loop erasure, in exact integer or interval arithmetic, with the error analysis in README.md. Progress: lower end above 4.572140 or upper end below 4.7387. The sandbox (10 min, 1 core, 2 GB) may not reach the record memory depths. The exact value stays open.",
+  "quantity": "$\\mu_3=\\lim_{n\\to\\infty}c_n^{1/n}$, with $c_n$ the number of $n$-step self-avoiding walks on $\\mathbb Z^3$ from the origin, counted with direction ($c_1=6$). Dimensionless. Output a closed interval with rational endpoints that provably contains $\\mu_3$; for a one-sided bound, use the trivial $3\\le\\mu_3\\le5$ on the other side.",
+  "proposer": "raidwaleed"
+}
