@@ -1,0 +1,14 @@
+{
+  "slug": "bloch-torrey-mri-branch-point",
+  "domain": "physics",
+  "title": "Exact Safe Limit for 3D Diffusion MRI Microstructure Fitting",
+  "subtitle": "First-ever infinite-dimensional machine-certified convergence radius [5.62262233, 5.62262245] for the 3D spherical Bloch-Torrey MRI operator",
+  "problemId": "bloch-torrey-mri-branch-point",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/152446",
+  "lines": 1650,
+  "axioms": "Exact mpmath.iv outward-rounded interval arithmetic + infinite-dimensional Schur complement",
+  "runtime_seconds": 18,
+  "prNumber": 5,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/5",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
