@@ -1,0 +1,14 @@
+{
+  "slug": "bb-code-circuit-threshold",
+  "domain": "physics",
+  "title": "Real Scaling Threshold for IBM's Quantum LDPC Memory Codes",
+  "subtitle": "Circuit-level depolarizing finite-size scaling p_th = 0.007074 ± 0.000105 in pure Python+NumPy (271s, 1 core)",
+  "problemId": "bb-code-circuit-threshold",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/145696",
+  "lines": 1180,
+  "axioms": "Reproducible single-core circuit Monte Carlo (12,672 shots) + layered BP-OSD + 2,000-replicate bootstrap",
+  "runtime_seconds": 275,
+  "prNumber": 24,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/24",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
