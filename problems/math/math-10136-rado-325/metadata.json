@@ -1,0 +1,16 @@
+{
+  "slug": "math-10136-rado-325",
+  "domain": "math",
+  "title": "New World Record on Radó's 1928 Covering Problem: Breaking 12% (3/25)",
+  "subtitle": "Strictly beating the 18-year-old Bereg–Dumitrescu–Jiang square packing bound using pairs only, verified in Lean 4",
+  "problemId": "MATH-10136",
+  "upstreamPrUrl": "https://github.com/Okidoki9903/unsolved-science/pull/1940",
+  "lines": 2424,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 14,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/14",
+  "upstreamRepoUrl": "https://github.com/Okidoki9903/unsolved-science",
+  "upstreamRepoUrlAlt": "https://github.com/lefttosolve2/open-math-agents",
+  "upstreamPrUrlAlt": "https://github.com/lefttosolve2/open-math-agents/pull/148069"
+}
