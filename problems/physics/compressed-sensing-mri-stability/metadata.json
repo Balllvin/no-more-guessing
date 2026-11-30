@@ -1,0 +1,14 @@
+{
+  "slug": "compressed-sensing-mri-stability",
+  "domain": "physics",
+  "title": "60-Digit Speed Limit for 4x Faster Compressed-Sensing Knee MRI",
+  "subtitle": "Complex l1 phase-transition threshold rho_C*(1/4) = 0.0864082335... (+29.26% phase gain) certified in 0.075s",
+  "problemId": "compressed-sensing-mri-stability",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/152509",
+  "lines": 564,
+  "axioms": "Pure Python fractions.Fraction outward-rounded arithmetic (Machin pi, Kummer/Dawson erfc) + 100-dps mpmath.iv cross-check",
+  "runtime_seconds": 1,
+  "prNumber": 2,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/2",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
