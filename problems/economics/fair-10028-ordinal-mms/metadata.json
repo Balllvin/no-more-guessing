@@ -1,0 +1,14 @@
+{
+  "slug": "fair-10028-ordinal-mms",
+  "domain": "economics",
+  "title": "Universal 1-out-of-⌈(4n−1)/3⌉ Maximin Share Fairness: Beating SOTA in Zero Reductions",
+  "subtitle": "New universal ordinal MMS existence bound beating min(⌊3n/2⌋, 4⌈n/3⌉) for all n ≥ 7 with 3 ∤ n, machine-checked in Lean 4",
+  "problemId": "FAIR-10028",
+  "upstreamPrUrl": "https://github.com/Okidoki9903/unsolved-science/pull/1969",
+  "lines": 1652,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 13,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/13",
+  "upstreamRepoUrl": "https://github.com/Okidoki9903/unsolved-science"
+}
