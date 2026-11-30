@@ -1,0 +1,14 @@
+{
+  "slug": "erdos559-sparse-networks",
+  "domain": "math",
+  "title": "Sparse Regularity Built From Scratch in Lean 4",
+  "subtitle": "3,732 lines proving 2-color Sparse Regularity and 3-color Ramsey for fault-tolerant sparse networks",
+  "problemId": "Erdos559.erdos_559.variants.draganic_petrova.R2.H2.R1",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/124814",
+  "lines": 3732,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 18,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/18",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
