@@ -1,0 +1,14 @@
+{
+  "slug": "behzad-total-coloring-d5",
+  "domain": "math",
+  "title": "Scheduling 5-Way Networks With Zero Clashes",
+  "subtitle": "1,435 lines proving Brooks's theorem for 5-regular networks and deficit regularization in Lean 4",
+  "problemId": "opg-behzads-conjecture.R2.H1.R1.H3.R1",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/127301",
+  "lines": 1435,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 20,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/20",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
