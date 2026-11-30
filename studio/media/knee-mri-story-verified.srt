@@ -1,0 +1,365 @@
+1
+00:00:00,373 --> 00:00:04,533
+X-rays show bone clearly, but miss
+torn ligaments and soft tissue.
+
+2
+00:00:04,553 --> 00:00:06,773
+An MRI reveals the full injury,
+
+3
+00:00:06,793 --> 00:00:10,293
+though a scan takes forty minutes
+and leans on rough models.
+
+4
+00:00:10,313 --> 00:00:14,533
+Behind those bottlenecks sit hard
+physics limits nobody had pinned down.
+
+5
+00:00:14,553 --> 00:00:19,333
+Gemini 4 Neon and I solved eight
+of them across three chapters: MRI,
+
+6
+00:00:19,353 --> 00:00:21,573
+X-ray and CT, and joint mechanics.
+
+7
+00:00:23,633 --> 00:00:26,193
+Chapter one: faster, sharper MRI.
+
+8
+00:00:26,353 --> 00:00:27,233
+Four problems.
+
+9
+00:00:29,300 --> 00:00:31,780
+A standard scan takes
+forty minutes because
+
+10
+00:00:31,800 --> 00:00:34,340
+the machine measures
+thousands of radio snapshots.
+
+11
+00:00:34,740 --> 00:00:38,180
+Fast MRI finishes in ten by
+skipping three quarters of them.
+
+12
+00:00:38,580 --> 00:00:43,380
+Engineers only had big-data textbook
+rules that broke at 4x speed,
+
+13
+00:00:43,400 --> 00:00:46,500
+so nobody knew when fake
+streaks would appear.
+
+14
+00:00:46,520 --> 00:00:47,780
+Using integer arithmetic,
+
+15
+00:00:47,800 --> 00:00:50,500
+we found the true recovery
+limit and showed that
+
+16
+00:00:50,520 --> 00:00:54,020
+keeping raw radio-wave timing
+preserves 29% more detail.
+
+17
+00:00:55,900 --> 00:00:58,060
+To pick up weak signals
+deep inside a joint,
+
+18
+00:00:58,380 --> 00:01:00,460
+scanners wrap copper
+antennas around the leg.
+
+19
+00:01:00,940 --> 00:01:03,900
+Makers settled near sixteen
+antennas through trial and error,
+
+20
+00:01:04,220 --> 00:01:07,900
+while factory tests still grade
+coils on plain jugs of salty water.
+
+21
+00:01:08,300 --> 00:01:11,740
+Solving full electromagnetic
+waves through bone, cartilage,
+
+22
+00:01:11,820 --> 00:01:13,980
+and muscle together had been left open.
+
+23
+00:01:14,540 --> 00:01:19,100
+Our three-layer calculation shows
+sixteen antennas already capture
+
+24
+00:01:19,120 --> 00:01:21,660
+99.8% of what physics allows.
+
+25
+00:01:23,500 --> 00:01:27,340
+Fast scans run cleanup loops over
+and over to strip away grain noise.
+
+26
+00:01:27,740 --> 00:01:31,900
+Push the loop too hard and it blurs
+real tears or invents fake edges.
+
+27
+00:01:32,380 --> 00:01:35,820
+Earlier safety theorems broke
+down on AI denoisers because
+
+28
+00:01:35,840 --> 00:01:40,060
+they assumed strict mathematical
+symmetry that neural networks violate.
+
+29
+00:01:40,540 --> 00:01:44,300
+We dropped that assumption and
+checked the stability rule in Lean,
+
+30
+00:01:44,320 --> 00:01:47,260
+guaranteeing cleanup
+settles on one clean image.
+
+31
+00:01:49,133 --> 00:01:52,333
+Ultra-strong MRI tracks
+water bouncing inside
+
+32
+00:01:52,353 --> 00:01:54,733
+tiny cells to catch early wear.
+
+33
+00:01:54,753 --> 00:01:56,493
+Clinical tools rely on a quick
+
+34
+00:01:56,573 --> 00:01:58,893
+formula that works at
+normal magnet strength,
+
+35
+00:01:58,913 --> 00:02:01,453
+then silently breaks
+at high power when two
+
+36
+00:02:01,473 --> 00:02:04,493
+hidden wave modes collide
+and derail the math.
+
+37
+00:02:04,513 --> 00:02:08,253
+Where that collision happened
+in three dimensions was unknown.
+
+38
+00:02:08,273 --> 00:02:10,173
+Pinning the breaking point at five point
+
+39
+00:02:10,193 --> 00:02:13,133
+six two tells clinicians
+when to switch models.
+
+40
+00:02:15,233 --> 00:02:19,473
+Chapter two: clearer,
+lower-dose X-ray and CT.
+
+41
+00:02:19,493 --> 00:02:19,943
+Two problems.
+
+42
+00:02:21,533 --> 00:02:22,333
+During surgery,
+
+43
+00:02:22,573 --> 00:02:26,493
+a mobile 3D C-arm needs a 180-degree sweep
+
+44
+00:02:26,513 --> 00:02:29,053
+around the leg to build a full slice.
+
+45
+00:02:29,073 --> 00:02:32,093
+In a tight operating
+room, the table, clamps,
+
+46
+00:02:32,113 --> 00:02:35,773
+or metal plates physically stop
+the gantry sixty degrees short.
+
+47
+00:02:35,793 --> 00:02:38,973
+Measuring the worst-case
+penalty for that blind spot was
+
+48
+00:02:38,993 --> 00:02:42,973
+hard because X-ray blur spreads
+across every scale at once.
+
+49
+00:02:43,293 --> 00:02:45,613
+Untangling those scales with code showed
+
+50
+00:02:46,013 --> 00:02:47,853
+error jumps 17.5x,
+
+51
+00:02:47,873 --> 00:02:48,323
+and gave the optimal smoothing dial.
+
+52
+00:02:49,780 --> 00:02:53,540
+High-resolution X-ray
+microscopes spot tiny cracks,
+
+53
+00:02:53,560 --> 00:02:56,900
+but X-ray detectors lose wave timing,
+
+54
+00:02:56,980 --> 00:02:59,460
+forcing reconstruction
+from overlapping spots.
+
+55
+00:02:59,480 --> 00:03:01,060
+Without knowing how wide the beam had to
+
+56
+00:03:01,080 --> 00:03:04,100
+be to keep noise from burying a crack,
+
+57
+00:03:04,120 --> 00:03:06,980
+labs risked extra dose to stay safe.
+
+58
+00:03:07,060 --> 00:03:10,100
+Widening the spotlight across a crack
+
+59
+00:03:10,420 --> 00:03:12,020
+cuts tissue-damaging radiation
+more than seventeen times.
+
+60
+00:03:14,067 --> 00:03:17,267
+Chapter three: how healthy
+cartilage protects your bones.
+
+61
+00:03:17,587 --> 00:03:18,467
+Two problems.
+
+62
+00:03:20,500 --> 00:03:24,420
+Healthy cartilage works like a
+water-filled sponge that pinches its
+
+63
+00:03:24,440 --> 00:03:27,940
+pores shut under weight so
+trapped fluid carries the load.
+
+64
+00:03:27,960 --> 00:03:32,980
+As those pores close, flow drops steeply
+and the equations turn nonlinear,
+
+65
+00:03:33,000 --> 00:03:37,060
+leaving joint simulators
+without a reliable test case.
+
+66
+00:03:37,080 --> 00:03:40,580
+Certifying the nonlinear rate to
+fifty digits showed real tissue
+
+67
+00:03:40,600 --> 00:03:44,580
+holds 26% more protective water
+than linear models predict.
+
+68
+00:03:46,467 --> 00:03:48,787
+Rigid bones sliding on joint fluid create
+
+69
+00:03:48,807 --> 00:03:51,427
+zero upward lift and
+scrape straight together.
+
+70
+00:03:51,907 --> 00:03:53,667
+Soft cartilage avoids that because
+
+71
+00:03:53,687 --> 00:03:56,067
+fluid pressure gently dents the surface.
+
+72
+00:03:56,467 --> 00:03:59,027
+That feedback loop between
+flexing tissue and flowing
+
+73
+00:03:59,047 --> 00:04:02,307
+liquid kept the peak lift
+unsolved in closed form.
+
+74
+00:04:02,867 --> 00:04:06,387
+Finding the global maximum
+showed healthy flexing widens the
+
+75
+00:04:06,407 --> 00:04:10,627
+fluid gap 52% and cuts peak stress 36%.
+
+76
+00:04:12,700 --> 00:04:15,100
+Every result is checked with code or Lean,
+
+77
+00:04:15,420 --> 00:04:18,620
+though none of this has
+been peer-reviewed yet.
+
+78
+00:04:18,640 --> 00:04:21,340
+Everything is open source on GitHub so
+
+79
+00:04:21,360 --> 00:04:23,820
+anyone can inspect the
+logic and give feedback.
