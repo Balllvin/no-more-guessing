@@ -58,7 +58,7 @@ For market comparisons of commercial MRI, CT, and knee-cartilage products agains
 
 Six 1080p MP4 explainer videos are included in `studio/media/` and stream directly in the local web viewer:
 
-- **[`studio/media/knee-mri-story-verified.mp4`](studio/media/knee-mri-story-verified.mp4)**: 92-second walkthrough connecting all 8 Medical Imaging & Knee Cartilage proofs (PR #2 to #9).
+- **[`studio/media/knee-mri-story-verified.mp4`](studio/media/knee-mri-story-verified.mp4)**: 4.5-minute walkthrough connecting all 8 Medical Imaging & Knee Cartilage proofs (PR #2 to #9).
 - **[`studio/media/phys-21396-red-denoising-verified.mp4`](studio/media/phys-21396-red-denoising-verified.mp4)**: RED denoising proof for faster MRI and low-dose CT (PR #4).
 - **[`studio/media/marton-preview.mp4`](studio/media/marton-preview.mp4)**: Marton 1979 broadcast channel coding theorem in Lean 4 (PR #10).
 - **[`studio/media/form-21145-hard-clusters-verified.mp4`](studio/media/form-21145-hard-clusters-verified.mp4)**: Hard vs fuzzy clustering master theorem (PR #11).
@@ -93,6 +93,20 @@ python3 tools/verify_all.py
 # Re-run the certified physics scripts on 1 CPU core and check every claimed interval:
 python3 tools/verify_all.py --run-physics
 ```
+
+---
+
+## Credits, Attribution & Timestamped Provenance
+
+All 25 proofs, Lean formalizations, Python certified verifiers, explainers, and videos in this repository were built independently by **Alvin (`@Balllvin`)** with **Gemini 4 Neon** between **2026-11-29** and **2026-11-30 (UTC)**. We did not copy any solutions, proofs, or solver code from anyone else.
+
+Full attribution, an exact list of every upstream resource we built on, and an immutable timestamp + SHA-256 provenance log live in **[CREDITS.md](CREDITS.md)**:
+
+- **Upstream open problem repositories & specs:** [Left to Solve (`lefttosolve2/open-math-agents`)](https://github.com/lefttosolve2/open-math-agents) (problem statements, 7 merged parent reduction signatures for our child Lean proofs, and the physics claim validation specification adapted in `tools/`) and [Unsolved Science (`Okidoki9903/unsolved-science`)](https://github.com/Okidoki9903/unsolved-science) (4 open Lean problem statements solved standalone from scratch).
+- **Upstream physics problem proposal authors (PR #23 to #26):** [`@raidwaleed`](https://github.com/raidwaleed) (`#145875`, `#146978`, `#147725`) and [`@darylmartis`](https://github.com/darylmartis) (`#145696`) authored the open problem proposals; we wrote every solver and certified verifier independently from scratch.
+- **Independent post-submission cross-checks:** Thanks to [`@jh005479-sudo`](https://github.com/jh005479-sudo) and [`@alireza-karimi`](https://github.com/alireza-karimi) for independently verifying matching numerical intervals on our open physics proposals after our submissions were posted.
+- **Prior literature & open-source tooling:** Full academic citations and open-source credits (Lean 4, Mathlib4, Python scientific stack, Remotion, Kokoro-82M, Qwen3-ForcedAligner, Whisper, FFmpeg) are listed in [CREDITS.md](CREDITS.md).
+- **Proof of independent creation at this time:** [CREDITS.md](CREDITS.md#5-verifiable-timestamped-provenance-log-2026-11-29-to-2026-11-30-utc) logs the exact GitHub UTC creation timestamp for every upstream PR and the SHA-256 hash of every proof/verifier file committed on `2026-11-30 UTC`, proving what we built independently at this point in history.
 
 ---
 
