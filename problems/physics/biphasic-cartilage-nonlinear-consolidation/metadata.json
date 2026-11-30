@@ -1,0 +1,14 @@
+{
+  "slug": "biphasic-cartilage-nonlinear-consolidation",
+  "domain": "physics",
+  "title": "50-Digit Exact Benchmark for Knee Cartilage Compression Physics",
+  "subtitle": "Machine-certified Mow-Holmes nonlinear biphasic cartilage creep constant S(1) = 0.8319420660... proving 26.271% compaction drop",
+  "problemId": "biphasic-cartilage-nonlinear-consolidation",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/152464",
+  "lines": 420,
+  "axioms": "100-digit outward-rounded mpmath.iv interval Taylor + Picard-Lindelof rough enclosures + Mills'-ratio tail proof",
+  "runtime_seconds": 32,
+  "prNumber": 8,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/8",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
