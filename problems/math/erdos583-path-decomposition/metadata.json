@@ -1,0 +1,14 @@
+{
+  "slug": "erdos583-path-decomposition",
+  "domain": "math",
+  "title": "Minimal Pen Lifts: Cracking Erdős Problem #583 Open",
+  "subtitle": "R2 cut-vertex closure (PR #134240) + FULL Tier 1 Δ <= 5 (Bonamy-Perrett 2019 & R2.H1) kernel-verified with 0 sorry",
+  "problemId": "Erdos583.erdos_583.R2",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/134240",
+  "lines": 8603,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 15,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/15",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
