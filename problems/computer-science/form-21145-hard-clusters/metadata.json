@@ -1,0 +1,14 @@
+{
+  "slug": "form-21145-hard-clusters",
+  "domain": "computer-science",
+  "title": "Hard Clusters Beat Fuzzy Compression: The PSD Master Theorem",
+  "subtitle": "Resolving Geiger & Amjad's 2016 open problems on cosine and Euclidean Boltzmann clustering in Lean 4",
+  "problemId": "FORM-21145",
+  "upstreamPrUrl": "https://github.com/Okidoki9903/unsolved-science/pull/1882",
+  "lines": 2143,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 11,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/11",
+  "upstreamRepoUrl": "https://github.com/Okidoki9903/unsolved-science"
+}
