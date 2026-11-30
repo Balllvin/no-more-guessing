@@ -1,0 +1,14 @@
+{
+  "slug": "erdos-network-split",
+  "domain": "math",
+  "title": "50-Year Network Problem Squeezed Down",
+  "subtitle": "Five exact theorems chipping away at Erdős's famous n²/25 chip & channel split conjecture",
+  "problemId": "opg-odd-cycle-transversal-in-triangle-free-graphs.R1.H2.R1",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/121643",
+  "lines": 1490,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 16,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/16",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
