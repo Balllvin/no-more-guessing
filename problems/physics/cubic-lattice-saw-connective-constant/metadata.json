@@ -1,0 +1,14 @@
+{
+  "slug": "cubic-lattice-saw-connective-constant",
+  "domain": "physics",
+  "title": "Breaking 26- and 33-Year Records on 3D Polymer & Protein Chain Entropy",
+  "subtitle": "Double-sided machine-certified bounds [4.58436704, 4.73642458] on the 3D cubic self-avoiding walk connective constant",
+  "problemId": "cubic-lattice-saw-connective-constant",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/147725",
+  "lines": 750,
+  "axioms": "Exact int64 Collatz-Wielandt (3.24M states) + mpmath.iv 3D lattice Green's functions + exact integer potential verification",
+  "runtime_seconds": 125,
+  "prNumber": 26,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/26",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
