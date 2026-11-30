@@ -1,0 +1,14 @@
+{
+  "slug": "acyclic-edge-coloring",
+  "domain": "math",
+  "title": "Zero Feedback Loops: 1978 Subcubic Coloring Proved",
+  "subtitle": "1,427 lines proving Fiamčík's 1978 subcubic acyclic 5-edge-coloring theorem from scratch in Lean 4",
+  "problemId": "opg-acyclic-edge-coloring.R1",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/129276",
+  "lines": 1427,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 22,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/22",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
