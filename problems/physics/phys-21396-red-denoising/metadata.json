@@ -1,0 +1,14 @@
+{
+  "slug": "phys-21396-red-denoising",
+  "domain": "physics",
+  "title": "Cleaner Photos & Faster MRIs: Closing All 3 Open RED Convergence Questions",
+  "subtitle": "Abstract Hilbert-space convergence without orthogonality, sharp δβ < 1 threshold, and null-space conditioning in Lean 4",
+  "problemId": "PHYS-21396",
+  "upstreamPrUrl": "https://github.com/Okidoki9903/unsolved-science/pull/1880",
+  "lines": 1790,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 4,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/4",
+  "upstreamRepoUrl": "https://github.com/Okidoki9903/unsolved-science"
+}
