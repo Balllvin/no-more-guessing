@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No More Guessing</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-subtle: #eceff4;
+      --fg: #111827;
+      --muted: #4b5563;
+      --line: #dfe4ec;
+      --accent: #1d4ed8;
+      --accent-tint: #e8f0fe;
+      --gain: #15803d;
+      --gain-tint: #e7f6ec;
+      --pending: #b45309;
+      --pending-tint: #fef3c7;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    header .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    header .caveat {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 680px;
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    a.action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--fg);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    a.action-link:hover {
+      background: var(--accent-tint);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a.action-link-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    a.action-link-primary:hover {
+      background: #1e40af;
+      color: #ffffff;
+    }
+
+    a.action-link-accent {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    a.action-link-accent:hover {
+      background: #dbeafe;
+      color: var(--accent);
+    }
+
+    button.btn {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--surface-subtle);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    button.btn:hover {
+      background: #dfe4ec;
+    }
+
+    button.btn-dark {
+      background: var(--fg);
+      color: #ffffff;
+    }
+
+    button.btn-dark:hover {
+      background: #1f2937;
+    }
+
+    /* Featured Explainer Film */
+    .film-banner {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+
+    .film-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .film-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .film-head p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .film-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .film-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .film-player video {
+      width: 100%;
+      border-radius: 8px;
+      background: #0e1420;
+      display: block;
+    }
+
+    .film-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .film-index h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .film-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .film-jump {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .film-jump:hover {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .film-jump-pr {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Filter tabs */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      color: var(--fg);
+    }
+
+    .filter-btn.active {
+      background: var(--surface);
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .search-input {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--fg);
+      min-width: 240px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    /* Main two-column explorer */
+    .layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    nav.proof-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    @media (max-width: 900px) {
+      nav.proof-list {
+        max-height: 360px;
+      }
+    }
+
+    .proof-tab {
+      text-align: left;
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .proof-tab:hover {
+      background: var(--surface-subtle);
+    }
+
+    .proof-tab.active {
+      background: var(--surface);
+    }
+
+    .proof-tab-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fg);
+      line-height: 1.35;
+    }
+
+    .proof-tab-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meta-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .meta-tag-video {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .detail {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      padding: 28px;
+      border-radius: 12px;
+    }
+
+    .detail-head h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .detail-head .sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .fact-label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .fact-val {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--fg);
+    }
+
+    .fact-mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .status-open {
+      color: var(--pending);
+    }
+
+    .status-green {
+      color: var(--gain);
+    }
+
+    .qa-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .qa-item h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .qa-item p {
+      margin: 0;
+      color: #1f2937;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .verdict-word {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .verdict-converged {
+      background: var(--gain-tint);
+      color: var(--gain);
+    }
+
+    .verdict-gap {
+      background: var(--pending-tint);
+      color: var(--pending);
+    }
+
+    .verdict-frontier {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .market-products-title {
+      margin: 22px 0 12px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .market-products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .market-products {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-card {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.35;
+    }
+
+    .product-maker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .product-specs {
+      font-size: 14px;
+      color: #1f2937;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    .market-footer {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .video-box video {
+      width: 100%;
+      border-radius: 8px;
+      background: #0e1420;
+      display: block;
+    }
+
+    .video-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .code-row code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--fg);
+      white-space: pre;
+    }
+
+    .verify-meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      padding: 28px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>No More Guessing</h1>
+        <p class="subtitle">25 verified proofs &amp; benchmarks across medical imaging, knee cartilage, math, CS, and economics</p>
+        <p class="caveat">Every proof and bound passed Lean 4 or reproducible Python verification (not yet peer-reviewed). Everything is open source for inspection and feedback.</p>
+      </div>
+      <div class="header-links">
+        <a class="action-link action-link-primary" href="https://github.com/Balllvin/no-more-guessing" target="_blank" rel="noreferrer">GitHub Repo</a>
+        <a class="action-link" href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noreferrer">Left to Solve</a>
+        <a class="action-link" href="https://github.com/Okidoki9903/unsolved-science" target="_blank" rel="noreferrer">Unsolved Science</a>
+      </div>
+    </header>
+
+    <section class="film-banner" id="filmBanner">
+      <div class="film-head">
+        <div>
+          <h2>Featured Explainer Film: Medical Imaging &amp; Knee Cartilage</h2>
+          <p>92-second 1080p walkthrough connecting all 8 verified physics proofs across MRI, X-ray CT, and knee cartilage mechanics (PR #2 to #9).</p>
+        </div>
+        <button class="btn" id="toggleFilmBtn" type="button">Hide film</button>
+      </div>
+      <div class="film-grid" id="filmBody">
+        <div class="film-player">
+          <video id="featuredVideo" controls playsinline preload="metadata" src="/media/knee-mri-story-verified.mp4"></video>
+          <div class="film-bar">
+            <span>File: <span class="meta-mono">studio/media/knee-mri-story-verified.mp4</span></span>
+            <a class="action-link action-link-accent" href="/download/knee-mri-story-verified.mp4" download>Download MP4</a>
+          </div>
+        </div>
+        <div class="film-index">
+          <h3>8 Proofs Covered in This Film</h3>
+          <div class="film-links" id="filmProofLinks"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter problems by domain"></div>
+      <input class="search-input" id="searchInput" type="search" placeholder="Search problems or PR #..." aria-label="Search problems" />
+    </div>
+
+    <div class="layout">
+      <aside>
+        <nav class="proof-list" id="proofList" aria-label="Verified problems"></nav>
+      </aside>
+      <main class="detail" id="detail"></main>
+    </div>
+  </div>
+
+  <script>
+    let items = [];
+    let selectedSlug = null;
+    let activeDomain = 'all';
+    let searchQuery = '';
+    let filmVisible = true;
+
+    const DOMAIN_TABS = [
+      { id: 'all', label: 'All' },
+      { id: 'medical-imaging', label: 'Medical Imaging & Knee' },
+      { id: 'math', label: 'Math' },
+      { id: 'physics', label: 'Physics' },
+      { id: 'cs-econ', label: 'CS & Econ' }
+    ];
+
+    function escHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function filteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return items.filter(it => {
+        if (activeDomain !== 'all' && it.domain !== activeDomain) return false;
+        if (!q) return true;
+        const hay = `${it.title} ${it.subtitle} ${it.slug} pr #${it.prNumber} #${it.upstreamPr} ${it.domainLabel}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function selectProblem(slug, scrollToDetail = false) {
+      const target = items.find(x => x.slug === slug);
+      if (!target) return;
+      if (activeDomain !== 'all' && target.domain !== activeDomain) {
+        activeDomain = 'all';
+      }
+      if (searchQuery) {
+        searchQuery = '';
+        document.getElementById('searchInput').value = '';
+      }
+      selectedSlug = slug;
+      if (window.location.hash !== '#' + slug) {
+        history.replaceState(null, '', '#' + slug);
+      }
+      render();
+      if (scrollToDetail) {
+        document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderFilmLinks() {
+      const medItems = items.filter(it => it.featuredInFilm);
+      const container = document.getElementById('filmProofLinks');
+      container.innerHTML = medItems.map(it => `
+        <button class="film-jump" type="button" data-slug="${escHtml(it.slug)}">
+          <span>${escHtml(it.title)}</span>
+          <span class="film-jump-pr">PR #${it.prNumber}</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.film-jump').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectProblem(btn.dataset.slug, true);
+        });
+      });
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = DOMAIN_TABS.map(tab => {
+        const count = tab.id === 'all'
+          ? items.length
+          : items.filter(it => it.domain === tab.id).length;
+        return `
+          <button
+            class="filter-btn ${activeDomain === tab.id ? 'active' : ''}"
+            type="button"
+            role="tab"
+            aria-selected="${activeDomain === tab.id}"
+            data-domain="${tab.id}"
+          >${escHtml(tab.label)} (${count})</button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDomain = btn.dataset.domain;
+          const visible = filteredItems();
+          if (visible.length && !visible.some(x => x.slug === selectedSlug)) {
+            selectedSlug = visible[0].slug;
+          }
+          render();
+        });
+      });
+    }
+
+    function renderList() {
+      const el = document.getElementById('proofList');
+      const visible = filteredItems();
+      if (!visible.length) {
+        el.innerHTML = '<div class="empty-state">No matching problems.</div>';
+        return;
+      }
+
+      el.innerHTML = visible.map(it => {
+        const rightMeta = it.video
+          ? '<span class="meta-tag-video">Video</span>'
+          : `<span>${escHtml(it.domainLabel)}</span>`;
+        return `
+          <button class="proof-tab ${it.slug === selectedSlug ? 'active' : ''}" type="button" data-slug="${escHtml(it.slug)}">
+            <span class="proof-tab-title">${escHtml(it.title)}</span>
+            <span class="proof-tab-meta">
+              <span class="meta-mono">PR #${it.prNumber}</span>
+              ${rightMeta}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      el.querySelectorAll('.proof-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectProblem(btn.dataset.slug, false);
+        });
+      });
+    }
+
+    function renderMarketResearch(mr) {
+      if (!mr) return '';
+      const vClass = mr.verdictType === 'converged'
+        ? 'verdict-converged'
+        : mr.verdictType === 'frontier'
+          ? 'verdict-frontier'
+          : 'verdict-gap';
+      const products = Array.isArray(mr.products) ? mr.products : [];
+      const productsHtml = products.length ? `
+        <h4 class="market-products-title">Verified commercial products and specs</h4>
+        <div class="market-products">
+          ${products.map(p => `
+            <div class="product-card">
+              ${p.url
+                ? `<a class="product-name" href="${escHtml(p.url)}" target="_blank" rel="noreferrer">${escHtml(p.name)} &rarr;</a>`
+                : `<span class="product-name">${escHtml(p.name)}</span>`}
+              ${p.maker ? `<span class="product-maker">${escHtml(p.maker)}</span>` : ''}
+              ${p.specs ? `<span class="product-specs">${escHtml(p.specs)}</span>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <section class="panel" id="marketResearchPanel">
+          <div class="section-head">
+            <h3>Real-World Products &amp; Market Reality</h3>
+            <span class="verdict-word ${vClass}">${escHtml(mr.verdictLabel || 'Market Research')}</span>
+          </div>
+          <div class="qa-stack">
+            ${mr.alreadySolvedAnswer ? `
+              <div class="qa-item">
+                <h3>Did someone already figure this out?</h3>
+                <p>${escHtml(mr.alreadySolvedAnswer)}</p>
+              </div>
+            ` : ''}
+            ${mr.howItHelps ? `
+              <div class="qa-item">
+                <h3>How our finding actually helps these products</h3>
+                <p>${escHtml(mr.howItHelps)}</p>
+              </div>
+            ` : ''}
+          </div>
+          ${productsHtml}
+          <p class="market-footer">
+            Full comparative report:
+            <a href="https://github.com/Balllvin/no-more-guessing/blob/main/docs/medical-imaging-market-research.md" target="_blank" rel="noreferrer">docs/medical-imaging-market-research.md</a>
+          </p>
+        </section>
+      `;
+    }
+
+    function renderVideoPanel(it) {
+      if (it.video) {
+        return `
+          <section class="panel">
+            <div class="section-head">
+              <h3>Explainer Video</h3>
+            </div>
+            <div class="video-box">
+              <video controls playsinline preload="metadata" src="${escHtml(it.video.url)}"></video>
+              <div class="video-bar">
+                <span>${escHtml(it.video.caption)}</span>
+                <a class="action-link action-link-accent" href="${escHtml(it.video.downloadUrl)}" download>Download MP4</a>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+      if (it.featuredInFilm) {
+        return `
+          <section class="panel">
+            <div class="section-head">
+              <h3>Featured in the Medical Imaging &amp; Knee Film</h3>
+              <button class="btn" type="button" id="scrollToFilmBtn">Watch film above</button>
+            </div>
+            <p class="verify-meta">This proof is featured in the 92-second 1080p film <span class="meta-mono">studio/media/knee-mri-story-verified.mp4</span> at the top of this page.</p>
+          </section>
+        `;
+      }
+      return '';
+    }
+
+    function renderDetail() {
+      const container = document.getElementById('detail');
+      const visible = filteredItems();
+      const it = visible.find(x => x.slug === selectedSlug) || visible[0];
+      if (!it) {
+        container.innerHTML = '<div class="empty-state">Select a problem to view its explainer and verification details.</div>';
+        return;
+      }
+      selectedSlug = it.slug;
+
+      const statusClass = (it.upstreamStatus || '').includes('green') ? 'status-green' : 'status-open';
+      const scopeText = it.lines
+        ? `${Number(it.lines).toLocaleString()} lines${it.declarations ? ` (${it.declarations} decls)` : ''}`
+        : it.verificationSummary;
+
+      container.innerHTML = `
+        <section class="panel detail-head">
+          <h2>${escHtml(it.title)}</h2>
+          <p class="sub">${escHtml(it.subtitle)}</p>
+
+          <div class="link-row">
+            <a class="action-link action-link-primary" href="${escHtml(it.prUrl)}" target="_blank" rel="noreferrer">No More Guessing PR #${it.prNumber}</a>
+            <a class="action-link" href="${escHtml(it.githubUrl)}" target="_blank" rel="noreferrer">Problem Folder on GitHub</a>
+            <a class="action-link action-link-accent" href="${escHtml(it.upstreamPrUrl)}" target="_blank" rel="noreferrer">${escHtml(it.upstreamLabel)} PR #${it.upstreamPr}</a>
+            ${it.secondaryUpstreamPrUrl ? `<a class="action-link action-link-accent" href="${escHtml(it.secondaryUpstreamPrUrl)}" target="_blank" rel="noreferrer">${escHtml(it.secondaryUpstreamLabel)} PR #${it.secondaryUpstreamPr}</a>` : ''}
+          </div>
+
+          <div class="facts">
+            <div>
+              <span class="fact-label">Verification</span>
+              <span class="fact-val">${escHtml(it.verificationType)}</span>
+            </div>
+            <div>
+              <span class="fact-label">Code size</span>
+              <span class="fact-val fact-mono">${escHtml(scopeText)}</span>
+            </div>
+            <div>
+              <span class="fact-label">Upstream status</span>
+              <span class="fact-val ${statusClass}">${escHtml(it.upstreamStatus)}</span>
+            </div>
+            <div>
+              <span class="fact-label">Problem source</span>
+              <a class="fact-val" href="${escHtml(it.problemUrl)}" target="_blank" rel="noreferrer">${escHtml(it.sourceLabel)}</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="qa-stack">
+            <div class="qa-item">
+              <h3>The problem</h3>
+              <p>${escHtml(it.explainer.problem)}</p>
+            </div>
+            <div class="qa-item">
+              <h3>What we did (and why it matters)</h3>
+              <p>${escHtml(it.explainer.solution)}</p>
+            </div>
+            <div class="qa-item">
+              <h3>What is verified &amp; PR status</h3>
+              <p>${escHtml(it.explainer.verification)}</p>
+            </div>
+            <div class="qa-item">
+              <h3>Going deeper: how the proof works</h3>
+              <p>${escHtml(it.explainer.deeper)}</p>
+            </div>
+          </div>
+        </section>
+
+        ${renderMarketResearch(it.marketResearch)}
+
+        ${renderVideoPanel(it)}
+
+        <section class="panel">
+          <div class="section-head">
+            <h3>Verify It Yourself</h3>
+            <a class="action-link" href="${escHtml(it.explainerUrl)}" target="_blank" rel="noreferrer">Read EXPLAINER.md</a>
+          </div>
+          <div class="code-row">
+            <code id="verifyCmd">${escHtml(it.verifyCommand)}</code>
+            <button class="btn btn-dark" type="button" id="copyVerifyBtn">Copy</button>
+          </div>
+          <p class="verify-meta">Method: ${escHtml(it.axioms || it.verificationSummary)}. Run <span class="meta-mono">python3 tools/verify_all.py</span> from the repository root to audit all 25 problems.</p>
+        </section>
+      `;
+
+      const copyBtn = document.getElementById('copyVerifyBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(it.verifyCommand);
+            copyBtn.textContent = 'Copied';
+            setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1400);
+          } catch {
+            copyBtn.textContent = 'Select & copy';
+          }
+        });
+      }
+
+      const scrollFilmBtn = document.getElementById('scrollToFilmBtn');
+      if (scrollFilmBtn) {
+        scrollFilmBtn.addEventListener('click', () => {
+          if (!filmVisible) {
+            filmVisible = true;
+            document.getElementById('filmBody').style.display = '';
+            document.getElementById('toggleFilmBtn').textContent = 'Hide film';
+          }
+          document.getElementById('filmBanner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+
+    function render() {
+      renderFilters();
+      renderList();
+      renderDetail();
+    }
+
+    document.getElementById('toggleFilmBtn').addEventListener('click', () => {
+      filmVisible = !filmVisible;
+      document.getElementById('filmBody').style.display = filmVisible ? '' : 'none';
+      document.getElementById('toggleFilmBtn').textContent = filmVisible ? 'Hide film' : 'Show film';
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      const visible = filteredItems();
+      if (visible.length && !visible.some(x => x.slug === selectedSlug)) {
+        selectedSlug = visible[0].slug;
+      }
+      render();
+    });
+
+    async function init() {
+      const res = await fetch('/data.json');
+      items = await res.json();
+      const hashSlug = window.location.hash.replace(/^#/, '');
+      if (hashSlug && items.some(x => x.slug === hashSlug)) {
+        selectedSlug = hashSlug;
+      } else if (items.length) {
+        selectedSlug = items[0].slug;
+      }
+      renderFilmLinks();
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
