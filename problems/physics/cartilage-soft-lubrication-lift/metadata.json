@@ -1,0 +1,14 @@
+{
+  "slug": "cartilage-soft-lubrication-lift",
+  "domain": "physics",
+  "title": "Exact Maximum Joint-Fluid Cushioning Lift in Soft Knee Cartilage",
+  "subtitle": "21-digit certified global maximum soft-lubrication lift L_max = 0.5188663790... showing +52.4% gap opening and -35.8% peak stress drop",
+  "problemId": "cartilage-soft-lubrication-lift",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/156623",
+  "lines": 1388,
+  "axioms": "Two-chart compactification of (0, inf) + Banach contraction tails + outward-rounded binary64 FIV + 44-digit mpmath.iv strict concavity + exact Fraction",
+  "runtime_seconds": 150,
+  "prNumber": 9,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/9",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
