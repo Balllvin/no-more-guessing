@@ -1,0 +1,20 @@
+name: Verify Proofs & Certified Bounds
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install physics sandbox dependencies
+        run: pip install -r tools/physics_requirements.txt
+      - name: Audit all Lean proofs, explainers, metadata, and run fast certified physics checks
+        run: python3 tools/verify_all.py --run-physics --max-seconds 150
