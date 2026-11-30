@@ -1,0 +1,14 @@
+{
+  "slug": "ptychography-xray-phase-retrieval",
+  "domain": "physics",
+  "title": "Exact 22-Digit Radiation Dose & Beam-Width Law for High-Res Knee X-Ray Ptychography",
+  "subtitle": "Infinite-dimensional local stability constant C_loc(f_1) = 9.8187759292... (+7.22% non-rigid phase drift) certified in 6.04s",
+  "problemId": "ptychography-xray-phase-retrieval",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/152849",
+  "lines": 686,
+  "axioms": "Bargmann-Fock unitary reduction + exact Blaschke-erfc series + interval Cholesky + Temple's inequality in 100-dps mpmath.iv & exact Fraction",
+  "runtime_seconds": 6,
+  "prNumber": 7,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/7",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
