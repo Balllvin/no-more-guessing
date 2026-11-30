@@ -1,0 +1,14 @@
+{
+  "slug": "hoang-reed-directed-cycles",
+  "domain": "math",
+  "title": "Isolating Feedback Loops in One-Way Networks",
+  "subtitle": "200M+ counterexample tests and a Lean 4 reduction narrowing the 1987 Hoàng-Reed conjecture",
+  "problemId": "opg-hoand-reed-conjecture.R1",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/128822",
+  "lines": 492,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 21,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/21",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
