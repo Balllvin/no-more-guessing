@@ -1,0 +1,14 @@
+{
+  "slug": "mri-layered-knee-uisnr",
+  "domain": "physics",
+  "title": "Exact Full-Wave Signal Clarity Ceiling for 3-Layer Human Knee MRI Coils",
+  "subtitle": "11-digit certified 3T articular-cartilage uISNR Upsilon(r_0) = 2.5969840930... proving 16-ch coils capture 99.8% of physics",
+  "problemId": "mri-layered-knee-uisnr",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/154031",
+  "lines": 1832,
+  "axioms": "Full-wave 3-layer Maxwell cylindrical matching + outward-rounded degree-2 complex Taylor models + Argument Principle + rotated-Hankel tail bounds",
+  "runtime_seconds": 90,
+  "prNumber": 3,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/3",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
