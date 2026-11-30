@@ -1,0 +1,14 @@
+{
+  "slug": "lieb-oxford-constant",
+  "domain": "physics",
+  "title": "Shattering the Lieb-Oxford Quantum Chemistry Bound (1.5365)",
+  "subtitle": "First-ever machine-certified proof beating Lieb-Oxford 1980 (1.68), Chan-Handy 1999 (1.64), and LLS 2022 40-GPU (1.5765) in 111s",
+  "problemId": "lieb-oxford-constant",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/146978",
+  "lines": 1280,
+  "axioms": "Multi-channel signed-nu Onsager inequality + projective compactification + 1-ulp outward-rounded interval arithmetic + 50-digit mpmath.iv Ewald",
+  "runtime_seconds": 115,
+  "prNumber": 25,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/25",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
