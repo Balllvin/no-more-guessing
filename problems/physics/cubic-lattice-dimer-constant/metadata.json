@@ -1,0 +1,14 @@
+{
+  "slug": "cubic-lattice-dimer-constant",
+  "domain": "physics",
+  "title": "Double World Record on 3D Molecular Packing Entropy (Cubic Dimer Constant)",
+  "subtitle": "Machine-certified [0.4466724497, 0.4520097346] beating both Csikvari/Lavi lower bounds and He's 16.5-hour Java upper bound in 90 seconds",
+  "problemId": "cubic-lattice-dimer-constant",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/145875",
+  "lines": 700,
+  "axioms": "Outward-rounded mpmath.iv (800 rational bins, 4 C4 + 36 C6 cycles) + exact int64 Collatz-Wielandt over 2^25 states",
+  "runtime_seconds": 92,
+  "prNumber": 23,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/23",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
