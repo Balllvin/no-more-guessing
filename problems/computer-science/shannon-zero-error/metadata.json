@@ -1,0 +1,14 @@
+{
+  "slug": "shannon-zero-error",
+  "domain": "computer-science",
+  "title": "Zero-Error Codes: Pushing Past Shannon's 1956 Wall",
+  "subtitle": "Universal erasure-packing theorem proven for every odd ring channel from 9 symbols to infinity",
+  "problemId": "itp-shannon-capacity-c7.R2.H2.R1",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/124392",
+  "lines": 878,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 12,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/12",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
