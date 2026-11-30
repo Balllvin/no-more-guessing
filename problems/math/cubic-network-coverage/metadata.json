@@ -1,0 +1,14 @@
+{
+  "slug": "cubic-network-coverage",
+  "domain": "math",
+  "title": "Covering Every Node With One-Third the Routers",
+  "subtitle": "Cycle-merging and path-cover theorems narrowing a 30-year network coverage conjecture",
+  "problemId": "opg-domination-in-cubic-graphs.R1.H2.R1",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/124412",
+  "lines": 719,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 17,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/17",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
