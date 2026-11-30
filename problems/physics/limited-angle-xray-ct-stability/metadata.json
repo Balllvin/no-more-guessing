@@ -1,0 +1,14 @@
+{
+  "slug": "limited-angle-xray-ct-stability",
+  "domain": "physics",
+  "title": "Exact 50-Digit Error Limit for Limited-Angle Knee X-Ray CT",
+  "subtitle": "Infinite-dimensional minimax stability constant omega(pi/3, 1e-3) = 0.0948345753... certified in 0.103 seconds",
+  "problemId": "limited-angle-xray-ct-stability",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/152485",
+  "lines": 410,
+  "axioms": "Exact Davison-Louis Zernike-Chebyshev block diagonalization + pure Fraction Machin pi & sqrt(3) + root-free mpmath.iv LDL^T",
+  "runtime_seconds": 1,
+  "prNumber": 6,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/6",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
