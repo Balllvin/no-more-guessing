@@ -1,0 +1,14 @@
+{
+  "slug": "marton-1979",
+  "domain": "computer-science",
+  "title": "Theory Proven: One Antenna, Two Private Signals",
+  "subtitle": "Marton's 1979 wireless coding theorem, computer-checked for the first time",
+  "problemId": "itp-broadcast-channel.R1.H1",
+  "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/118392",
+  "lines": 5395,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "runtime_seconds": null,
+  "prNumber": 10,
+  "prUrl": "https://github.com/Balllvin/no-more-guessing/pull/10",
+  "upstreamRepoUrl": "https://github.com/lefttosolve2/open-math-agents"
+}
