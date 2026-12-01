@@ -18,6 +18,8 @@ We believe in being completely explicit about every upstream repository, parent 
 
 - **Left to Solve (`lefttosolve2/open-math-agents`):** https://github.com/lefttosolve2/open-math-agents (problem tree: https://lefttosolve.com)
   - Provided the open Lean 4 conjecture statements (`FormalConjectures.*`, `OMAStatements.*`), the parent reduction signatures listed in Section 2C below, and the physics claim/sandbox validation specification adapted in `tools/physics_claim.py`, `tools/physics_check.py`, and `tools/physics_evidence_check.py`.
+- **Google DeepMind Formal Conjectures (`google-deepmind/formal-conjectures`):** https://github.com/google-deepmind/formal-conjectures
+  - Provided the official Lean 4 Erdős conjecture statements (`FormalConjectures.ErdosProblems.«583»`, `«559»`, `«827»`) imported by our Erdős proofs.
 - **Unsolved Science (`Okidoki9903/unsolved-science`):** https://github.com/Okidoki9903/unsolved-science
   - Provided the open Lean 4 problem statements and build target specifications for `PHYS-21396` (PR #4), `FORM-21145` (PR #11), `MATH-10136` (PR #14), and `FAIR-10028` (PR #13). All four Lean proofs were written 100% standalone from scratch on top of Lean 4 and Mathlib only.
 
@@ -124,7 +126,7 @@ shasum -a 256 problems/<domain>/<slug>/run.py    # or proof.lean
 | [#7](https://github.com/Balllvin/no-more-guessing/pull/7) | `physics/ptychography-xray-phase-retrieval` | [Left to Solve #152849](https://github.com/lefttosolve2/open-math-agents/pull/152849) (`@Balllvin`) | `2026-11-30 12:04:53 UTC` | `run.py` | `06f2102131467015` |
 | [#8](https://github.com/Balllvin/no-more-guessing/pull/8) | `physics/biphasic-cartilage-nonlinear-consolidation` | [Left to Solve #152464](https://github.com/lefttosolve2/open-math-agents/pull/152464) (`@Balllvin`) | `2026-11-30 11:56:43 UTC` | `run.py` | `7f6c05ae60e22827` |
 | [#9](https://github.com/Balllvin/no-more-guessing/pull/9) | `physics/cartilage-soft-lubrication-lift` | [Left to Solve #156623](https://github.com/lefttosolve2/open-math-agents/pull/156623) (`@Balllvin`) | `2026-11-30 13:53:15 UTC` | `run.py` | `7d242e207ff2c1b9` |
-| [#10](https://github.com/Balllvin/no-more-guessing/pull/10) | `computer-science/marton-1979` | [Left to Solve #118392](https://github.com/lefttosolve2/open-math-agents/pull/118392) (`@Balllvin`) | `2026-11-29 20:44:59 UTC` | `proof.lean` | `45aae6a3b92e50cc` |
+| [#10](https://github.com/Balllvin/no-more-guessing/pull/10) | `computer-science/marton-1979` | [Left to Solve #118392](https://github.com/lefttosolve2/open-math-agents/pull/118392) (`@Balllvin`, **MERGED `2026-12-01 00:37 UTC`**) | `2026-11-29 20:44:59 UTC` | `proof.lean` | `45aae6a3b92e50cc` |
 | [#11](https://github.com/Balllvin/no-more-guessing/pull/11) | `computer-science/form-21145-hard-clusters` | [Unsolved Science #1882](https://github.com/Okidoki9903/unsolved-science/pull/1882) (`@Balllvin`) | `2026-11-30 08:45:10 UTC` | `proof.lean` | `47949162be7824ea` |
 | [#12](https://github.com/Balllvin/no-more-guessing/pull/12) | `computer-science/shannon-zero-error` | [Left to Solve #124392](https://github.com/lefttosolve2/open-math-agents/pull/124392) (`@Balllvin`) | `2026-11-29 23:04:31 UTC` | `proof.lean` | `658acdc53db7a58a` |
 | [#13](https://github.com/Balllvin/no-more-guessing/pull/13) | `economics/fair-10028-ordinal-mms` | [Unsolved Science #1969](https://github.com/Okidoki9903/unsolved-science/pull/1969) (`@Balllvin`) | `2026-11-30 10:16:09 UTC` | `proof.lean` | `b07cb343c5e4e6f5` |

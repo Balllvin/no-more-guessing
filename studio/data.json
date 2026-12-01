@@ -582,32 +582,32 @@
     "domain": "cs-econ",
     "domainLabel": "CS & Econ",
     "title": "Machine-Checking How One Antenna Sends Two Private Signals at Once",
-    "subtitle": "First-ever complete Lean 4 proof of Marton's 1979 wireless broadcast theorem (5,395 lines, zero sorry) for sending two private signals from one antenna",
+    "subtitle": "First-ever complete Lean 4 proof of Half 1 (Marton's 1979 wireless broadcast inner bound, MERGED on Left to Solve as PR #118392); actively working on Half 2",
     "upstreamRepo": "lefttosolve2/open-math-agents",
     "upstreamLabel": "Left to Solve",
     "upstreamPr": 118392,
     "upstreamPrUrl": "https://github.com/lefttosolve2/open-math-agents/pull/118392",
-    "upstreamStatus": "Open upstream PR (CI green)",
+    "upstreamStatus": "Merged upstream (2026-12-01 UTC)",
     "problemUrl": "https://lefttosolve.com/p/itp-broadcast-channel.R1.H1",
     "sourceLabel": "Left to Solve",
     "verificationType": "Lean 4",
-    "verificationSummary": "Lean 4 (5,395 lines, 0 sorry)",
+    "verificationSummary": "Lean 4 (MERGED upstream PR #118392)",
     "lines": 5395,
     "declarations": null,
     "axioms": "propext, Classical.choice, Quot.sound",
-    "verifyCommand": "python3 tools/verify_all.py  # audits problems/computer-science/marton-1979/proof.lean (0 sorry, standard axioms)",
+    "verifyCommand": "python3 tools/verify_all.py  # audits problems/computer-science/marton-1979/proof.lean (standard axioms)",
     "featuredInFilm": false,
     "video": {
       "file": "studio/media/marton-preview.mp4",
       "url": "/media/marton-preview.mp4",
       "downloadUrl": "/download/marton-preview.mp4",
-      "caption": "1080p narrated walkthrough of Marton's 1979 broadcast channel coding theorem in Lean 4."
+      "caption": "1080p narrated walkthrough (with SRT captions) of Marton's 1979 broadcast channel theorem (Half 1 merged PR #118392, Half 2 active)."
     },
     "explainer": {
-      "problem": "In a packed airport or stadium, dozens of phones share one Wi-Fi router or 5G antenna. That antenna broadcasts one combined radio wave at a time, and taking turns makes every stream crawl. In 1979, Katalin Marton invented a codeword-binning trick that sends two private messages at the exact same instant faster than taking turns. Even 47 years later, nobody had ever machine-checked her proof because paper versions skip hundreds of finite-size counting steps.",
-      "solution": "We built the first complete, machine-checked Lean 4 proof of Marton's 1979 broadcast-channel theorem across 5,395 lines with zero skipped steps. The ultimate speed limit for general two-user broadcast channels still stays open worldwide. Turning its 1979 foundation into verified code gives wireless theorists and AI provers a bug-free base to build on.",
-      "verification": "We formalized Katalin Marton's 1979 broadcast-channel coding theorem from scratch in Lean 4 (5,395 lines, zero sorry, standard axioms only), proving every rate pair in Marton's inner region is achievable on every discrete memoryless 2-receiver broadcast channel (OMA.R_itp_broadcast_channel_R1.H1). No More Guessing PR #10: https://github.com/Balllvin/no-more-guessing/pull/10. Upstream Left to Solve PR (passed Lean 4 CI in 3 minutes, awaiting merge): https://github.com/lefttosolve2/open-math-agents/pull/118392.",
-      "deeper": "1. Finite information theory from scratch: we define finite distributions, noisy channels, Shannon entropy, and mutual information through exact finite counting instead of heavy measure theory. 2. Constant-composition binning: every candidate codeword uses exact target letter frequencies, avoiding messy empirical rounding errors. 3. Covering and packing lemmas: explicit finite counting and a variance bound prove the covering lemma, guaranteeing a jointly matching pair whenever codeword buckets beat I(U; V). The packing lemma then proves each receiver decodes with vanishing error when R_1 <= I(U; Y_1) and R_2 <= I(V; Y_2). 4. Rate closure: a final closure step reaches every boundary point of R_1 + R_2 <= I(U; Y_1) + I(V; Y_2) - I(U; V)."
+      "problem": "When two phones on opposite sides of a room connect to the same Wi-Fi router or 5G tower, the antenna broadcasts one physical radio wave in every direction at once. Taking turns cuts each phone's airtime in half. In 1979, Katalin Marton invented a codeword-binning scheme that sends two private messages in the same radio wave at the exact same instant, faster than taking turns.",
+      "solution": "The open two-user broadcast capacity problem splits into two halves: Half 1 proves every speed inside Marton's region is achievable, and Half 2 asks whether any scheme can beat it. We proved Half 1 completely in Lean 4 from scratch and merged it upstream on Left to Solve (PR #118392, 2026-12-01 UTC). We are actively working on Half 2 now.",
+      "verification": "Formalized from scratch in Lean 4 (standard axioms [propext, Classical.choice, Quot.sound] only), closing OMA.R_itp_broadcast_channel_R1.H1. Merged upstream on Left to Solve as PR #118392 (2026-12-01 00:37 UTC): https://github.com/lefttosolve2/open-math-agents/pull/118392. Not yet journal peer-reviewed; open source for review at https://github.com/Balllvin/no-more-guessing/pull/10.",
+      "deeper": "1. Finite information theory from scratch: defines finite distributions, noisy channels, Shannon entropy, and mutual information through exact finite counting instead of heavy measure theory. 2. Constant-composition binning: every candidate codeword uses exact target letter frequencies, avoiding empirical rounding drift. 3. Covering and packing lemmas: explicit finite counting and a variance bound prove the covering lemma (guaranteeing a compatible pair whenever codeword buckets beat mutual information I(U; V)) and the packing lemma (proving each receiver decodes with vanishing error). 4. Rate closure: reaches every boundary point of R_1 + R_2 <= I(U; Y_1) + I(V; Y_2) - I(U; V)."
     }
   },
   {
