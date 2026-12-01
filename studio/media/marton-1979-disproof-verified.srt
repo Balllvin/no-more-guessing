@@ -1,0 +1,116 @@
+1
+00:00:00,200 --> 00:00:03,540
+When one cell tower sends two
+private streams to two phones
+
+2
+00:00:03,560 --> 00:00:05,960
+at once, what is the true speed limit?
+
+3
+00:00:06,360 --> 00:00:11,320
+In 1979, Katalin Marton proposed
+a clean single-step formula,
+
+4
+00:00:11,720 --> 00:00:15,400
+and for 47 years nobody knew
+if any code could beat it.
+
+5
+00:00:16,300 --> 00:00:19,020
+In August 2026, Huang, Liu,
+
+6
+00:00:19,100 --> 00:00:21,740
+and Liu proved Marton's
+formula falls short.
+
+7
+00:00:22,300 --> 00:00:24,780
+When a tower coordinates
+two time slots together,
+
+8
+00:00:25,100 --> 00:00:29,020
+crosstalk from the first slot helps
+cancel interference in the second,
+
+9
+00:00:29,420 --> 00:00:34,460
+beating the single-step ceiling
+across 4.73 million numerical boxes.
+
+10
+00:00:35,300 --> 00:00:40,260
+Gemini 4 Neon and I designed a cleaner
+symmetric 3-by-3 channel called M6.
+
+11
+00:00:41,300 --> 00:00:45,380
+Because both receivers are mirror
+images with simple rational weights,
+
+12
+00:00:45,780 --> 00:00:52,420
+M6 widens that 2-step capacity gap 12.13
+times larger than the prior preprint.
+
+13
+00:00:53,267 --> 00:00:56,547
+That mirror symmetry, combined
+with tight convex bounds,
+
+14
+00:00:56,947 --> 00:01:00,787
+folds the branch-and-bound
+search into five symmetry orbits.
+
+15
+00:01:01,267 --> 00:01:08,127
+4.73 million numerical boxes
+collapse down to just 5,779 rational
+
+16
+00:01:08,147 --> 00:01:11,347
+leaves, 818 times smaller.
+
+17
+00:01:12,233 --> 00:01:16,073
+With such a compact tree, we replace
+floating-point approximations
+
+18
+00:01:16,393 --> 00:01:18,313
+with exact integer inequalities.
+
+19
+00:01:18,953 --> 00:01:23,493
+The entire disproof runs directly
+inside Lean's mathematical kernel
+
+20
+00:01:23,513 --> 00:01:26,233
+from scratch in 5.6 minutes,
+
+21
+00:01:26,553 --> 00:01:28,793
+with no external numerical solver.
+
+22
+00:01:29,700 --> 00:01:33,540
+The full proof, preprint, and
+code are open source on GitHub.
+
+23
+00:01:34,100 --> 00:01:35,860
+Everything is machine-verified,
+
+24
+00:01:36,180 --> 00:01:37,700
+not yet journal peer-reviewed,
+
+25
+00:01:38,020 --> 00:01:40,660
+so anyone can inspect
+and check every step.
