@@ -1,0 +1,14 @@
+import C3BPComponentAssembly
+
+open Erdos583.C3BPComponentAssembly
+
+#print axioms strongBP_of_evenForest
+#print axioms erdos_583_of_strongBP
+#print axioms strongBP_of_iso
+#print axioms decomp_of_components
+#print axioms strongBP_of_HasC1
+#print axioms strongBP_of_HasC3
+#print axioms strongBP_of_HasC4
+#print axioms bonamy_perrett_2019_strong_of_C5_and_exceptions
+#print axioms erdos_583_of_max_deg_le_five_of_C5_and_exceptions
+#print axioms hasCleanPair_bp_C4_odd_ends

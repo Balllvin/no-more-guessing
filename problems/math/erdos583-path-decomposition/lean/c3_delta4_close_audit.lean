@@ -1,0 +1,9 @@
+import C3Delta4Close
+
+#print axioms Erdos583.C3Delta4Close.hasCleanPair_ck_block_lift
+#print axioms Erdos583.C3Delta4Close.erdos_583_ck_block_lift
+#print axioms Erdos583.C3Delta4Close.erdos_583_of_path_union_cycle_ge_five
+#print axioms Erdos583.C3Delta4Close.deg_le_four_contiguous_cycle_at_most_two_external_edges
+#print axioms Erdos583.C3Delta4Close.C5_unvisited_vertex_split
+#print axioms Erdos583.C3Delta4Close.C5_subset_P_of_notTwoPathSplittable
+#print axioms Erdos583.C3Delta4Close.minimal_C5_subset_P

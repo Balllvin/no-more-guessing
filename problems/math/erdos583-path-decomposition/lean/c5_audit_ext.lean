@@ -1,0 +1,10 @@
+import C5BlockExt
+set_option linter.style.moduleDocstring false
+#print axioms Erdos583.C5BlockExt.pDagger_of_pTree_blocks_local
+#print axioms Erdos583.C5BlockExt.erdos_583_of_pTree_blocks_local
+#print axioms Erdos583.C5BlockExt.pDagger_of_isAcyclic
+#print axioms Erdos583.C5BlockExt.erdos_583_of_isAcyclic
+#print axioms Erdos583.C5BlockExt.pTree_of_all_odd_decomp
+#print axioms Erdos583.C5BlockExt.pTree_of_at_most_one_even_decomp
+#print axioms Erdos583.C5BlockExt.pTree_of_card_three
+#print axioms Erdos583.C5BlockExt.erdos_583_of_pTree_twoConnected_two_even

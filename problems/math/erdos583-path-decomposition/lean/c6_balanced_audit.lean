@@ -1,0 +1,9 @@
+import C6BalancedPTree
+
+#print axioms Erdos583.C6BalancedPTree.pTree_of_near_balanced_family
+#print axioms Erdos583.C6BalancedPTree.pTree_of_balanced_family
+#print axioms Erdos583.C6BalancedPTree.pTree_of_trans_aut_gallai
+#print axioms Erdos583.C6BalancedPTree.pTree_of_trans_aut_half_decomp
+#print axioms Erdos583.C6BalancedPTree.cycle_plus_two_star_to_two_paths
+#print axioms Erdos583.C6BalancedPTree.cycle_plus_two_star_to_three_paths
+#print axioms Erdos583.C6BalancedPTree.pTree_of_completeBipartite

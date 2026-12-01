@@ -1,0 +1,31 @@
+import C5HalfCleanCore
+
+open Erdos583.C5HalfCleanCore
+
+#print axioms two_mul_countP_mem_support_le
+#print axioms two_mul_countP_mem_support_le_degree
+#print axioms merge_piece_at_endpoint
+#print axioms halfClean_implies_halfCleanExc
+#print axioms halfCleanExc_of_evenForest
+#print axioms halfCleanExc_implies_halfClean_of_not_exc
+#print axioms not_isExcGraph_of_card_ge_six
+#print axioms halfCleanExc_implies_pTree_of_twoConnected
+#print axioms halfCleanExc_implies_pTree_of_twoConnected_ge6
+#print axioms k3_clean_avoiding
+#print axioms halfCleanExc_of_isK3
+#print axioms k5_clean_avoiding_two
+#print axioms halfCleanExc_of_isK5
+#print axioms k5MinusE_clean_avoiding
+#print axioms halfCleanExc_of_isK5MinusE
+#print axioms halfCleanExc_of_isExcGraph
+#print axioms k5MinusE_decomp_ec3
+#print axioms bpC1Graph_degree_eq
+#print axioms halfClean_C1_series
+#print axioms halfClean_C2_bridge
+#print axioms bp_C4_clean_lift
+#print axioms halfClean_C4_budget_le
+#print axioms halfClean_C4_lift
+#print axioms halfClean_C4_exc_merge
+#print axioms halfClean_deg4_notB0_universal
+#print axioms halfClean_four_regular_of_del
+#print axioms pTree_of_four_regular_of_del

@@ -1,0 +1,11 @@
+import C3H2Deg6Lifts
+
+#print axioms Erdos583.C3H2Deg6Lifts.apex_forest_clean_decomp
+#print axioms Erdos583.C3H2Deg6Lifts.erdos_583_of_apex_forest
+#print axioms Erdos583.C3H2Deg6Lifts.exists_distinct_paths_O2_and_R
+#print axioms Erdos583.C3H2Deg6Lifts.card_paths_containing_le_two
+#print axioms Erdos583.C3H2Deg6Lifts.hall_lift_deg6_allnbrs_le5
+#print axioms Erdos583.C3H2Deg6Lifts.halfClean_deg6_notB0_of_allnbrs_le5
+#print axioms Erdos583.C3H2Deg6Lifts.halfClean_deg6_inB0_of_allnbrs_le5
+#print axioms Erdos583.C3H2Deg6Lifts.erdos_583_of_deg6_allnbrs_le5_k_ge_three
+#print axioms Erdos583.C3H2Deg6Lifts.erdos_583_of_maxDeg6_single_v6_of_H1

@@ -1,0 +1,8 @@
+import C3H2Deg6Lifts
+import BonamyPerrett2019
+import C3HalfCleanMasterSkeleton
+
+#check Erdos583.C3H2Deg6Lifts.erdos_583_of_apex_forest
+#check Erdos583.C3H2Deg6Lifts.hall_lift_deg6_allnbrs_le5
+#check Erdos583.C2BonamyPerrett2019.bonamy_perrett_2019_strong
+#check Erdos583.C3HalfCleanMasterSkeleton.HalfCleanExc

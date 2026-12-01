@@ -1,0 +1,16 @@
+import C6UncondG6
+
+#print axioms Erdos583.C6UncondG6.absorb_one_of_set_of_nb_surplus
+#print axioms Erdos583.C6UncondG6.degree_delSingle
+#print axioms Erdos583.C6UncondG6.evenVerts_delSingle
+#print axioms Erdos583.C6UncondG6.clean_absorb_single_edge_of_no_zero_nb
+#print axioms Erdos583.C6UncondG6.clean_even_g_two_choose_two
+#print axioms Erdos583.C6UncondG6.clean_even_g_four_of_universal_choose_two
+#print axioms Erdos583.C6UncondG6.clean_even_g_four_choose_two
+#print axioms Erdos583.C6UncondG6.clean_even_g_six_of_deg1_in_VE
+#print axioms Erdos583.C6UncondG6.clean_even_g_six_of_good_deg2_in_VE
+#print axioms Erdos583.C6UncondG6.clean_even_g_six_of_star3_nonadj_exc1
+#print axioms Erdos583.C6UncondG6.clean_even_g_six_of_forced_oddStar
+#print axioms Erdos583.C6UncondG6.clean_even_g_six_of_2K3
+#print axioms Erdos583.C6UncondG6.clean_even_g_six_except_K6_K6e
+#print axioms Erdos583.C6UncondG6.erdos_583_of_g_le_six_except_K6_K6e

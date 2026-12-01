@@ -1,0 +1,13 @@
+import C3HalfCleanMasterSkeleton
+
+open Erdos583.C3HalfCleanMasterSkeleton
+
+#print axioms c3SingleExcHyp_proved
+#print axioms halfCleanExc_of_halfClean
+#print axioms halfCleanExc_of_evenForest
+#print axioms halfClean_of_halfCleanExc_of_card_ge_six
+#print axioms halfCleanExc_of_iso
+#print axioms halfCleanExc_of_components
+#print axioms halfCleanExc_master_of_steps
+#print axioms erdos_583_R2_H1_of_halfCleanExc
+#print axioms erdos_583_R2_H1_of_steps

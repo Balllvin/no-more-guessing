@@ -1,0 +1,12 @@
+import C3MinCycleStruct
+
+#print axioms Erdos583.C3MinCycleStruct.minimal_notTwoPathSplittable
+#print axioms Erdos583.C3MinCycleStruct.minimal_no_S4_master
+#print axioms Erdos583.C3MinCycleStruct.first_hit_neighbor_pred_in_cycle
+#print axioms Erdos583.C3MinCycleStruct.no_path_touches_C3_of_S1_S4master
+#print axioms Erdos583.C3MinCycleStruct.no_path_touches_C4_of_S1_S4master
+#print axioms Erdos583.C3MinCycleStruct.five_le_cycle_length_of_path_touch
+#print axioms Erdos583.C3MinCycleStruct.minimal_no_path_touches_C3
+#print axioms Erdos583.C3MinCycleStruct.minimal_no_path_touches_C4
+#print axioms Erdos583.C3MinCycleStruct.minimal_five_le_cycle_length_of_path_touch
+#print axioms Erdos583.C3MinCycleStruct.internal_hit_edges_in_union_of_deg_le_four

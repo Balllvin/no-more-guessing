@@ -1,0 +1,15 @@
+import C6FanTriangles
+
+set_option linter.style.moduleDocstring false
+
+#print axioms Erdos583.C6FanTriangles.clean_two_even_choose_two
+#print axioms Erdos583.C6FanTriangles.clean_absorb_diamond_in_even
+#print axioms Erdos583.C6FanTriangles.uncond_clean_gallai_of_diamondDeg2Reducible_GE
+#print axioms Erdos583.C6FanTriangles.uncond_erdos_583_of_diamondDeg2Reducible_GE
+#print axioms Erdos583.C6FanTriangles.clean_absorb_pendant_triangle
+#print axioms Erdos583.C6FanTriangles.clean_even_g_le_four_ne_K4
+#print axioms Erdos583.C6FanTriangles.erdos_583_even_g_le_four_ne_K4
+#print axioms Erdos583.C6FanTriangles.clean_even_g_four_K4_of_non_full_odd_nb
+#print axioms Erdos583.C6FanTriangles.clean_odd_by_even_path_reducible
+#print axioms Erdos583.C6FanTriangles.clean_odd_of_two_vertex_triFreeCactus_GE
+#print axioms Erdos583.C6FanTriangles.erdos_583_odd_of_two_vertex_triFreeCactus_GE

@@ -1,0 +1,17 @@
+import C6LovaszExtremal
+
+set_option linter.style.moduleDocstring false
+
+#print axioms Erdos583.C6LovaszExtremal.exists_min_cycle_lovasz_decomp
+#print axioms Erdos583.C6LovaszExtremal.minimal_no_spare_slot
+#print axioms Erdos583.C6LovaszExtremal.minimal_odd_has_path
+#print axioms Erdos583.C6LovaszExtremal.minimal_no_path_merge
+#print axioms Erdos583.C6LovaszExtremal.minimal_no_disjoint_merge
+#print axioms Erdos583.C6LovaszExtremal.minimal_no_S1
+#print axioms Erdos583.C6LovaszExtremal.minimal_no_S3
+#print axioms Erdos583.C6LovaszExtremal.minimal_no_S4
+#print axioms Erdos583.C6LovaszExtremal.clean_odd_by_even_path
+#print axioms Erdos583.C6LovaszExtremal.clean_odd_g_le_five_ne_K5
+#print axioms Erdos583.C6LovaszExtremal.erdos_583_odd_g_le_five_ne_K5
+#print axioms Erdos583.C6LovaszExtremal.clean_odd_g_le_five_ne_K5_uncond
+#print axioms Erdos583.C6LovaszExtremal.erdos_583_odd_g_le_five_ne_K5_uncond

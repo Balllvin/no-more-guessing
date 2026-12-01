@@ -1,0 +1,7 @@
+import C5ForestCleanPair
+
+#print axioms Erdos583.C5ForestCleanPair.balanced_two_fiber_partition
+#print axioms Erdos583.C5ForestCleanPair.phase1_extract_sidx
+#print axioms Erdos583.C5ForestCleanPair.hasCleanPair_of_evenIndepSet
+#print axioms Erdos583.C5ForestCleanPair.hasCleanPair_of_evenForest
+#print axioms Erdos583.C5ForestCleanPair.pTree_of_evenForest
