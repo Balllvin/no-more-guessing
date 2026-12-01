@@ -1,0 +1,91 @@
+\begin{thebibliography}{10}
+
+\bibitem{AnantharamGohariNair2019}
+Venkat Anantharam, Amin Gohari, and Chandra Nair.
+\newblock On the evaluation of {Marton}'s inner bound for two-receiver
+  broadcast channels.
+\newblock {\em IEEE Transactions on Information Theory}, 65(3):1361--1371,
+  2019.
+
+\bibitem{Cover1972}
+Thomas~M. Cover.
+\newblock Broadcast channels.
+\newblock {\em IEEE Transactions on Information Theory}, 18(1):2--14, 1972.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{ElGamalKim2011}
+Abbas El~Gamal and Young-Han Kim.
+\newblock {\em Network Information Theory}.
+\newblock Cambridge University Press, Cambridge, UK, 2011.
+
+\bibitem{GengJogNairWang2013}
+Yanlin Geng, Varun Jog, Chandra Nair, and Zizhou~Vincent Wang.
+\newblock An information inequality and evaluation of {Marton}'s inner bound
+  for binary input broadcast channels.
+\newblock {\em IEEE Transactions on Information Theory}, 59(7):4095--4105,
+  2013.
+
+\bibitem{GohariAnantharam2012}
+Amin Gohari and Venkat Anantharam.
+\newblock Evaluation of {Marton}'s inner bound for the general broadcast
+  channel.
+\newblock {\em IEEE Transactions on Information Theory}, 58(2):608--619, 2012.
+
+\bibitem{GohariLiuNair2025}
+Amin Gohari, Yi~Liu, and Chandra Nair.
+\newblock A conjecture regarding the optimizers of {Marton}'s inner bound for
+  the two-receiver broadcast channel.
+\newblock In {\em Proceedings of the IEEE International Symposium on
+  Information Theory (ISIT)}, pages 1--6, 2025.
+
+\bibitem{GohariNairAnantharam2012}
+Amin Gohari, Chandra Nair, and Venkat Anantharam.
+\newblock On {Marton}'s inner bound for broadcast channels.
+\newblock In {\em Proceedings of the IEEE International Symposium on
+  Information Theory (ISIT)}, pages 581--585, 2012.
+
+\bibitem{HuangLiuLiu2026}
+Mian Huang, Yanxiao Liu, and Yi~Liu.
+\newblock Sub-optimality of {Marton}'s inner bound for the two-receiver
+  broadcast channel.
+\newblock {\em arXiv preprint arXiv:2608.19869}, 2026.
+
+\bibitem{KornerMarton1977}
+J{\'a}nos K{\"o}rner and Katalin Marton.
+\newblock General broadcast channels with degraded message sets.
+\newblock {\em IEEE Transactions on Information Theory}, 23(1):60--64, 1977.
+
+\bibitem{LiangKramerPoor2011}
+Yingbin Liang, Gerhard Kramer, and H.~Vincent Poor.
+\newblock On the equivalence of two achievable regions for the broadcast
+  channel.
+\newblock {\em IEEE Transactions on Information Theory}, 57(1):95--100, 2011.
+
+\bibitem{LiuHuang2026}
+Yanxiao Liu and Mian Huang.
+\newblock Counterexamples to the {Markovity} conjecture for the two-receiver
+  broadcast channel.
+\newblock {\em arXiv preprint arXiv:2608.13170}, 2026.
+
+\bibitem{Marton1979}
+Katalin Marton.
+\newblock A coding theorem for the discrete memoryless broadcast channel.
+\newblock {\em IEEE Transactions on Information Theory}, 25(3):306--311, 1979.
+
+\bibitem{NairElGamal2007}
+Chandra Nair and Abbas El~Gamal.
+\newblock An outer bound to the capacity region of the broadcast channel.
+\newblock {\em IEEE Transactions on Information Theory}, 53(1):350--355, 2007.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP)}, pages 367--381, 2020.
+
+\end{thebibliography}
