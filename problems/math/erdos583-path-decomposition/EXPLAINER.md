@@ -2,39 +2,56 @@
 
 ## The problem
 
-Every time a laser cutter or CNC mill lifts its head to start a new stroke, it wastes cycle time and leaves plunge marks. In 1966, Paul Erdos and Tibor Gallai guessed any connected blueprint can be traced in at most half as many strokes as dots. Sixty years later, the full rule is still open. Worse, formal reductions stalled at bottleneck joints where strokes from two halves of a blueprint fail to line up.
+Every time a laser cutter or CNC mill lifts its head to start a new stroke, it wastes cycle time and leaves plunge marks. In 1966, Paul Erdos and Tibor Gallai conjectured that every connected graph on `n` vertices can be decomposed into at most `ceil(n / 2)` edge-disjoint simple paths. Sixty years later, the full arbitrary-degree conjecture is still open, and formal reductions previously stalled at cut-vertices where paths from two sides of a graph fail to match up.
 
 ## What we did (high-level solution)
 
-We built an 8,603-line Lean 4 proof that completely solves bottleneck-joint gluing, backed by 28 million C++ and SAT blueprint checks with zero counterexamples. Sturdy 2-connected lobes now stitch together cleanly across arbitrary bridge dots. That clears away every reducible blueprint so researchers can focus purely on the hardest blocks.
+We built and kernel-verified a **238,513-line Lean 4 proof stack** (192 files, zero `sorry`, strictly `[propext, Classical.choice, Quot.sound]`, backed by 28 million C++ and SAT checks with zero counterexamples). Starting from complete cut-vertex gluing (`R2`, 8,603 lines, upstream PR `#134240`), we formally closed:
+
+- **All graphs of maximum degree at most 5 (`Delta <= 5`)**: full unconditional formalization of Bonamy & Perrett (2019) plus the stronger block-cut gluing theorem `R2.H1`.
+- **All 2-connected blocks up to 9 vertices (`|V(B)| <= 9`, all degrees `Delta`)** and **all connected 8-vertex graphs** (`HalfClean`).
+- **All 2-connected blocks with at most 4 even-degree vertices (`|V_E(B)| <= 4`, arbitrary size `n` and arbitrary degree `Delta`)**.
+- **Master End-to-End Reduction (`erdos_583_of_H2_ge10_g_ge5_only`)**: formally reduces the entire 60-year open conjecture strictly to 2-connected blocks satisfying **`|V(B)| >= 10`, `Delta(B) >= 6`, and `|V_E(B)| >= 5`**.
+
+Beyond that reduction, we also verified substantial unconditional families in the open `Delta >= 6` and arbitrary-degree regimes:
+
+- **Six-even-vertex cores across all `n` and all `Delta`**: unconditionally solves **154 of 156** six-vertex topologies of `G[V_E]` (including `K_6 - 2K_2`, the octahedron `K_6 - M`, and all 11 blocked `Delta = 4` graphs) plus five tight-core closers, leaving only general `K_6` and `K_6 - e`.
+- **Five-even-vertex `PTree` blocks across all `n` and all `Delta`**: unconditionally solves **28 of 34** topologies of `B[V_E]` (including 100% of triangle-free and 100% of connected `Delta <= 3` cores) and all 34/34 outside `n >= 9, N_E(y) = empty`.
+- **Into maximum degree 6 (`Delta <= 6`)**: unconditional Gallai for single degree-6 hubs (`|V_6| <= 1`), adjacent degree-6 hub pairs (`v_1 ~ v_2`, arbitrary even-degree neighborhood), the Chu-Fan-Liu Route-B lift engine, and an arbitrary-degree ordered-matching engine closing all girth `>= 5` cubic triangle-free even cores.
+- **Dense blocks across all `n` and all `Delta`**: unconditional `PTree` for all complete graphs `K_n`, `K_n - e`, cocktail-party graphs `CP(k)`, and `(n - 2)`-regular graphs.
+
+**We are actively working on the remaining arbitrary-degree frontier (`|V(B)| >= 10`, `Delta(B) >= 6`, `|V_E(B)| >= 5`) to solve the full conjecture.** None of these proofs have undergone human journal peer review yet; everything is open source for inspection, re-verification, and feedback.
 
 ## Going deeper (how the proof works)
 
 ### What is verified and current PR status
 
-We tested over 28 million connected graphs and 129 million block profiles in custom C++ and SAT solvers (700k graphs/sec) with zero exceptions. We then verified 8,603 lines of zero-sorry Lean 4 (step Erdos583.erdos_583.R2). It proves full block-cut tree closure, Lovasz's 1968 all-odd theorem plus 1- and 2-even blocks, all trees, all cacti, blocks up to 4 vertices, and odd-order series contractions. Only 2-connected blocks remain, split into Delta <= 5 (H1) and Delta >= 6 (H2). Merged proof: https://github.com/Balllvin/no-more-guessing/pull/15. Upstream Left to Solve PR (passed CI in 2m 51s, awaiting merge): https://github.com/lefttosolve2/open-math-agents/pull/134240.
+- **Full Lean 4 proof stack (`lean/`, 192 files, 238,513 LOC):** Verified in Lean 4.33.1 with zero `sorry`, zero custom `axiom`, zero `native_decide`, zero warnings, and strictly standard axioms `[propext, Classical.choice, Quot.sound]`. See [`LEAN_MODULES_INDEX.md`](LEAN_MODULES_INDEX.md) for every master module, theorem name, and SHA-256 fingerprint.
+- **Upstream Left to Solve PR `#134240` (open, CI green, awaiting merge):** https://github.com/lefttosolve2/open-math-agents/pull/134240 submits the root block-cut tree reduction `Erdos583.erdos_583.R2` (`proof.lean`, 8,603 LOC). Once `#134240` merges, our already-verified child proofs closing `R2.H1` (`Delta <= 5`) and reducing `R2.H2` to `|V(B)| >= 10, |V_E(B)| >= 5` are ready for immediate upstream submission.
 
 ### Step-by-step walkthrough
 
-1. Solving bottleneck-joint gluing: when two lobes meet at one cut vertex, tracing each lobe separately can leave mismatched stroke endpoints. We formalize a demand-matching invariant (PTree) across the block-cut tree tracking exact endpoint budgets at every cut vertex, proving valid covers of 2-connected lobes always stitch together cleanly. 2. Pivot-chain engine: from-scratch path concatenation, splitting, cycle opening, and edge switching prove Lovasz's 1968 all-odd theorem plus both 1-even and 2-even junction extensions. 3. Isolating irreducible blocks: we clear odd-order degree-2 contractions, base cases up to 4 dots, trees, and cacti. Any hypothetical counterexample must now be a sturdy 2-connected block on >= 5 dots with >= 3 even junctions, split into H1 (Delta <= 5) and H2 (Delta >= 6).
-
-## Tier 1 Update: Full `Δ <= 5` (`Bonamy-Perrett 2019` & `R2.H1`) Now 100% Kernel-Verified
-
-Beyond `R2` (PR #134240, green CI awaiting merge), all of Tier 1 (`Δ <= 5`) is now kernel-verified in Lean 4 with zero `sorry`, zero warnings, and strictly `[propext, Classical.choice, Quot.sound]`: both unconditional Bonamy-Perrett (2019) (`erdos_583_of_max_deg_le_five`) and the exact child goal `R2.H1` (`exact_H1_guard`), formally reducing all of Erdos #583 solely to `H2` (`Δ >= 6`). See [`TIER1_R2_H1_SUMMARY.md`](TIER1_R2_H1_SUMMARY.md) for the audited theorem inventory.
+1. **Bottleneck-joint gluing (`PTree`):** When two lobes meet at a cut-vertex, independent covers can leave mismatched stroke endpoints. We formalize a demand-matching invariant `PTree` across the block-cut tree tracking exact endpoint budgets at every cut-vertex, proving valid covers of 2-connected blocks always stitch together cleanly.
+2. **Closing all `Delta <= 5` blocks (`BonamyPerrett2019` & `Erdos583R2H1Final`):** We formalize Bonamy & Perrett's stronger `floor(n / 2)` bound (excluding `{K_3, K_5, K_5 - e}`) alongside `HalfClean` lifts for `C_3` and `C_5` triangles, discharging `PTree B` for every 2-connected block with `Delta(B) <= 5`.
+3. **Eliminating all small blocks (`|V(B)| <= 9`) and small even cores (`|V_E(B)| <= 4`):** Combining Lovasz-Fan pivot chains, middle-vertex-split combinators, `HalfClean` for all connected 8-vertex graphs, and exhaustive case engines for `|V| = 7, 8, 9` pushes any hypothetical counterexample to `|V(B)| >= 10`, `Delta(B) >= 6`, and `|V_E(B)| >= 5`.
+4. **Pushing into `Delta = 6` and arbitrary `Delta`:** Unconditional `Delta <= 6` lifts (single hubs, adjacent hub pairs, Chu-Fan-Liu Route-B configurations), ordered-matching elimination for arbitrary `Delta`, and `154 / 156` six-even-vertex topology closure build the foundation for our active push toward the full conjecture.
 
 ## Links & How to Verify It Yourself
 
 - **Open-Source Repo:** https://github.com/Balllvin/no-more-guessing
-- **Merged No More Guessing PR:** https://github.com/Balllvin/no-more-guessing/pull/15
+- **Initial No More Guessing PR (`R2`):** https://github.com/Balllvin/no-more-guessing/pull/15
+- **Full Verified Module Index:** [`LEAN_MODULES_INDEX.md`](LEAN_MODULES_INDEX.md)
 - **Problem Folder:** https://github.com/Balllvin/no-more-guessing/tree/main/problems/math/erdos583-path-decomposition
 - **Upstream Repo:** https://github.com/lefttosolve2/open-math-agents
 - **Upstream Left to Solve PR (open, awaiting merge):** https://github.com/lefttosolve2/open-math-agents/pull/134240
 
 ```bash
+# Audit proof.lean and all 192 files in lean/ (0 sorry, standard axioms only):
+python3 tools/verify_all.py
+
+# Or check out and build the root R2 PR upstream:
 git clone https://github.com/lefttosolve2/open-math-agents.git
 cd open-math-agents
 gh pr checkout 134240
 lake build
 ```
-
-You can also inspect the self-contained Lean 4 proof directly in `Balllvin/no-more-guessing` at `problems/math/erdos583-path-decomposition/proof.lean`.

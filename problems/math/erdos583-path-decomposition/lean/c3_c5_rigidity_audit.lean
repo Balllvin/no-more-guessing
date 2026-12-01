@@ -1,0 +1,13 @@
+import C3C5Rigidity
+
+open Erdos583.C3C5Rigidity
+
+#print axioms C5_gap_split_1a
+#print axioms C5_gap_split_1b
+#print axioms C5_gap_split_2
+#print axioms C5_contiguous_of_notTwoPathSplittable
+#print axioms minimal_C5_contiguous
+#print axioms minimal_C5_at_most_two_external_edges_of_deg_le_four
+#print axioms two_cycles_hit_edges_in_union_of_deg_le_four
+#print axioms two_cycles_same_support_spanning_of_deg_le_four
+#print axioms two_cycles_diff_one_cut_vertex_of_deg_le_four

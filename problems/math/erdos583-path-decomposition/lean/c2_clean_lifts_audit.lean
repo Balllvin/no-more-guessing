@@ -1,0 +1,7 @@
+import C2CleanLifts
+
+#print axioms Erdos583.C2CleanLifts.hasCleanPair_tri233_reduction
+#print axioms Erdos583.C2CleanLifts.hasCleanPair_deg2_odd_even
+#print axioms Erdos583.C2CleanLifts.hasCleanPair_cutVertex
+#print axioms Erdos583.C2CleanLifts.hasCleanPair_of_two_connected_max_deg_le_three
+#print axioms Erdos583.C2CleanLifts.pTreeStrong_of_two_connected_max_deg_le_three

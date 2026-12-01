@@ -1,0 +1,12 @@
+import C4ApexForest
+import C3H2BookProofs7And8
+import C5HalfCleanCore
+import C6H2Complete
+
+#check Erdos583.C4ApexForest.halfCleanAt_of_apex_forest_erase_v
+#check Erdos583.C3H2BookProofs7And8.halfClean_deg6_allEven_notB0_of_induce
+#check Erdos583.C3H2BookProofs7And8.deleteVertexEdges
+#check Erdos583.C5HalfCleanCore.extendPieceAt
+#check Erdos583.C5HalfCleanCore.two_mul_countP_mem_support_le_degree
+#check Erdos583.C6H2Complete.pTree_of_complete
+#check Erdos583.C5TriFreeCactusPTree.clean_split_bound_pub

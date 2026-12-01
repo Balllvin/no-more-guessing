@@ -1,0 +1,10 @@
+import Mathlib.Combinatorics.SimpleGraph.Walks.Operations
+import Mathlib.Combinatorics.SimpleGraph.Paths
+open SimpleGraph
+#check @Walk.rotate
+#check @Walk.IsCycle.rotate
+#check @Walk.edges_rotate
+#check @Walk.mem_support_rotate_iff
+#check @Walk.support_rotate
+#check @Walk.isCycle_def
+#check @List.finRange_succ

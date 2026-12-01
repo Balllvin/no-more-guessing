@@ -1,0 +1,14 @@
+import C6ExtremalExt
+
+set_option linter.style.moduleDocstring false
+
+#print axioms Erdos583.C6ExtremalExt.clean_odd_g_le_five_uncond
+#print axioms Erdos583.C6ExtremalExt.erdos_583_odd_g_le_five_uncond
+#print axioms Erdos583.C6ExtremalExt.erdos_583_odd_card_le_five
+#print axioms Erdos583.C6ExtremalExt.minimal_no_S4_master
+#print axioms Erdos583.C6ExtremalExt.minimal_no_S1b
+#print axioms Erdos583.C6ExtremalExt.no_path_touches_C3
+#print axioms Erdos583.C6ExtremalExt.no_path_touches_C4
+#print axioms Erdos583.C6ExtremalExt.exists_non_spanning_piece_of_pos_cycleCount_decomp
+#print axioms Erdos583.C6ExtremalExt.exists_non_spanning_piece_of_pos_cycleCount
+#print axioms Erdos583.C6ExtremalExt.minimal_no_S_arc_edge_swap

@@ -1,0 +1,10 @@
+import C2FourRegTri244
+
+#print axioms Erdos583.C2FourRegTri244.cycle_path_internal_posa
+#print axioms Erdos583.C2FourRegTri244.triangle_absorb_any_path
+#print axioms Erdos583.C2FourRegTri244.two_cycle_triangle_support
+#print axioms Erdos583.C2FourRegTri244.hasCleanPair_of_two_ham_cycles
+#print axioms Erdos583.C2FourRegTri244.pTreeStrong_of_two_ham_cycles
+#print axioms Erdos583.C2FourRegTri244.exists_euler_trail_of_even_deg
+#print axioms Erdos583.C2FourRegTri244.petersen_four_regular_two_factors
+#print axioms Erdos583.C2FourRegTri244.hasCleanPair_tri244_of_non_adj_nbrs

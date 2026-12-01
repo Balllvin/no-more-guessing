@@ -1,0 +1,18 @@
+import C2FourRegClose
+
+#print axioms Erdos583.C2FourRegClose.hasPathListDecomp_odd_of_delete_vertex_le_five_even_nbrs
+#print axioms Erdos583.C2FourRegClose.erdos_583_odd_of_delete_vertex_le_five_even_nbrs
+#print axioms Erdos583.C2FourRegClose.erdos_583_odd_four_regular_of_delete_vertex
+#print axioms Erdos583.C2FourRegClose.triangle_absorb_any_path_of_length_three
+#print axioms Erdos583.C2FourRegClose.c4_absorb_any_path
+#print axioms Erdos583.C2FourRegClose.two_regular_cycle_decomp
+#print axioms Erdos583.C2FourRegClose.two_ham_cycles_of_four_regular_card_six
+#print axioms Erdos583.C2FourRegClose.hasCleanPair_four_regular_card_six
+#print axioms Erdos583.C2FourRegClose.pTreeStrong_four_regular_card_six
+#print axioms Erdos583.C2FourRegClose.hasPathListDecomp_four_regular_card_six
+#print axioms Erdos583.C2FourRegClose.hasPathListDecomp_of_ham_cycle_plus_two_factor
+#print axioms Erdos583.C2FourRegClose.erdos_583_of_hamiltonian_four_regular
+#print axioms Erdos583.C2FourRegClose.minimal_no_S4_internal
+#print axioms Erdos583.C2FourRegClose.minimal_first_hit_cycle_nbr_pred_in_cycle
+#print axioms Erdos583.C2FourRegClose.minimal_path_touching_cycle_two_chords
+#print axioms Erdos583.C2FourRegClose.no_path_endpoint_on_cycle_of_all_even

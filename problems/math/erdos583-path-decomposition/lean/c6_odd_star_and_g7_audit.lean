@@ -1,0 +1,19 @@
+import C6OddStarAndG7
+
+/-! Axiom audit for `C6OddStarAndG7`. -/
+
+#print axioms Erdos583.C6OddStarAndG7.degree_delStar_finset
+#print axioms Erdos583.C6OddStarAndG7.clean_absorb_oddStar_component
+#print axioms Erdos583.C6OddStarAndG7.clean_absorb_oddStar_component_choose_two
+#print axioms Erdos583.C6OddStarAndG7.clean_absorb_evenStar_of_choose_two
+#print axioms Erdos583.C6OddStarAndG7.clean_of_isOddStarReducibleTo
+#print axioms Erdos583.C6OddStarAndG7.erdos_583_of_oddStars_plus_g_le_five
+#print axioms Erdos583.C6OddStarAndG7.clean_of_oddStars_plus_diamondDeg2Reducible
+#print axioms Erdos583.C6OddStarAndG7.erdos_583_of_oddStars_plus_diamondDeg2Reducible
+#print axioms Erdos583.C6OddStarAndG7.erdos_583_of_oddStars_plus_triFreeCactus
+#print axioms Erdos583.C6OddStarAndG7.clean_even_of_oddStars_plus_evenStar_plus_indep
+#print axioms Erdos583.C6OddStarAndG7.erdos_583_even_of_oddStars_plus_evenStar_plus_indep
+#print axioms Erdos583.C6OddStarAndG7.clean_even_g_six_of_wheel_fan_star
+#print axioms Erdos583.C6OddStarAndG7.erdos_583_even_g_six_of_wheel_fan_star
+#print axioms Erdos583.C6OddStarAndG7.clean_odd_by_even_path_oddStarReducible
+#print axioms Erdos583.C6OddStarAndG7.erdos_583_odd_by_even_path_oddStarReducible

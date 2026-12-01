@@ -1,0 +1,7 @@
+import C4ApexForest
+
+#print axioms Erdos583.C4ApexForest.apex_leaf_clean_absorb
+#print axioms Erdos583.C4ApexForest.apex_forest_clean_decomp
+#print axioms Erdos583.C4ApexForest.halfCleanAt_of_apex_forest_erase_v
+#print axioms Erdos583.C4ApexForest.apex_forest_clean_length
+#print axioms Erdos583.C4ApexForest.erdos_583_of_apex_forest

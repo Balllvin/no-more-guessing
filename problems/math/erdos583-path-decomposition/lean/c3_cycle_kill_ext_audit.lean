@@ -1,0 +1,7 @@
+import C3CycleKillExt
+
+#print axioms Erdos583.C3CycleKillExt.cycle_path_first_hit_posa
+#print axioms Erdos583.C3CycleKillExt.cycle_path_last_hit_chord_split
+#print axioms Erdos583.C3CycleKillExt.path_internal_swap
+#print axioms Erdos583.C3CycleKillExt.path_merge_disjoint
+#print axioms Erdos583.C3CycleKillExt.hasCleanPair_k5e_lift

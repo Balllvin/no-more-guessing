@@ -1,0 +1,6 @@
+import T2SingleV6Complete
+
+#print axioms Erdos583.T2SingleV6Complete.h1HalfCleanExcHyp_proved
+#print axioms Erdos583.T2SingleV6Complete.singleV6Goal_uncond
+#print axioms Erdos583.T2SingleV6Complete.erdos_583_of_maxDeg6_single_v6_pathList
+#print axioms Erdos583.T2SingleV6Complete.erdos_583_of_maxDeg6_single_v6

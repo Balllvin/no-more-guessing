@@ -1,0 +1,16 @@
+import C6FanGeneral
+
+set_option linter.style.moduleDocstring false
+
+#print axioms Erdos583.C6FanGeneral.pyber_1996_clean_indep_choose_two
+#print axioms Erdos583.C6FanGeneral.clean_star_plus_indep_choose_two
+#print axioms Erdos583.C6FanGeneral.clean_absorb_isolated_triangle_via_odd
+#print axioms Erdos583.C6FanGeneral.clean_even_K3_plus_indep
+#print axioms Erdos583.C6FanGeneral.clean_even_K3_plus_diamondDeg2Reducible
+#print axioms Erdos583.C6FanGeneral.erdos_583_of_K3_plus_triFreeCactus
+#print axioms Erdos583.C6FanGeneral.clean_absorb_path_avoiding_zeros
+#print axioms Erdos583.C6FanGeneral.clean_even_two_disjoint_triangles_of_non_univ
+#print axioms Erdos583.C6FanGeneral.erdos_583_two_disjoint_triangles_K4free
+#print axioms Erdos583.C6FanGeneral.clean_even_g_four_K4_of_pendant_K5
+#print axioms Erdos583.C6FanGeneral.clean_even_g_four_K4_of_deg3_odd_nb
+#print axioms Erdos583.C6FanGeneral.erdos_583_g_le_four_except_dense_K4

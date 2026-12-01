@@ -1,0 +1,7 @@
+import C5G2PTree
+
+#print axioms Erdos583.C5G2PTree.pTree_of_two_even_decomp
+#print axioms Erdos583.C5G2PTree.pTree_of_allOddProp
+#print axioms Erdos583.C5G2PTree.pTree_of_twoEvenProp
+#print axioms Erdos583.C5G2PTree.erdos_583_of_pTree_twoConnected_ge_five_no_g0_g2
+#print axioms Erdos583.C5G2PTree.erdos_583_of_pTree_twoConnected_ge_five_g_ge_three

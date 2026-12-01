@@ -1,0 +1,5 @@
+import C5BlockReduction
+#print axioms Erdos583.C5BlockReduction.pDagger_cutVertex
+#print axioms Erdos583.C5BlockReduction.pDagger_of_pTree_twoConnected
+#print axioms Erdos583.C5BlockReduction.erdos_583_of_pTree_twoConnected
+#print axioms Erdos583.C5BlockReduction.pTree_of_card_two

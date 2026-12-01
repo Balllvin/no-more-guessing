@@ -771,7 +771,7 @@
     "domain": "math",
     "domainLabel": "Math",
     "title": "Tracing Any Blueprint With Minimal Pen Lifts (Erdos #583)",
-    "subtitle": "R2 cut-vertex closure (PR #134240) + FULL Tier 1 Δ <= 5 (Bonamy-Perrett 2019 & R2.H1) kernel-verified with 0 sorry",
+    "subtitle": "Full Delta <= 5 (Bonamy-Perrett 2019 & R2.H1), all |V| <= 9 blocks, all |V_E| <= 4 blocks, 154/156 of |V_E| = 6, and Delta = 6 hub families verified in Lean 4 (192 files, 238,513 LOC, 0 sorry)",
     "upstreamRepo": "lefttosolve2/open-math-agents",
     "upstreamLabel": "Left to Solve",
     "upstreamPr": 134240,
@@ -780,18 +780,18 @@
     "problemUrl": "https://lefttosolve.com/p/Erdos583.erdos_583",
     "sourceLabel": "Left to Solve",
     "verificationType": "Lean 4",
-    "verificationSummary": "Lean 4 (8,603 lines, 0 sorry)",
-    "lines": 8603,
+    "verificationSummary": "Lean 4 (192 files, 238,513 lines, 0 sorry)",
+    "lines": 238513,
     "declarations": null,
     "axioms": "propext, Classical.choice, Quot.sound",
-    "verifyCommand": "python3 tools/verify_all.py  # audits problems/math/erdos583-path-decomposition/proof.lean (0 sorry, standard axioms)",
+    "verifyCommand": "python3 tools/verify_all.py  # audits proof.lean and all 192 files in lean/ (0 sorry, standard axioms)",
     "featuredInFilm": false,
     "video": null,
     "explainer": {
-      "problem": "Every time a laser cutter or CNC mill lifts its head to start a new stroke, it wastes cycle time and leaves plunge marks. In 1966, Paul Erdos and Tibor Gallai guessed any connected blueprint can be traced in at most half as many strokes as dots. Sixty years later, the full rule is still open. Worse, formal reductions stalled at bottleneck joints where strokes from two halves of a blueprint fail to line up.",
-      "solution": "We built an 8,603-line Lean 4 proof that completely solves bottleneck-joint gluing, backed by 28 million C++ and SAT blueprint checks with zero counterexamples. Sturdy 2-connected lobes now stitch together cleanly across arbitrary bridge dots. That clears away every reducible blueprint so researchers can focus purely on the hardest blocks.",
-      "verification": "R2 (8,603 lines of Lean 4, zero sorry) passed all checks on Left to Solve as PR #134240 and is awaiting merge. Locally, we have now also 100% kernel-verified all of Tier 1 (maximum degree at most 5): both full unconditional Bonamy-Perrett (2019) and the exact child goal R2.H1 (every 2-connected degree <= 5 block satisfies PTree), formally reducing all of Erdos #583 solely to H2 (degree >= 6) with zero sorry and standard axioms only. No More Guessing PR #15: https://github.com/Balllvin/no-more-guessing/pull/15. Upstream PR (open, awaiting review): https://github.com/lefttosolve2/open-math-agents/pull/134240.",
-      "deeper": "1. Solving bottleneck-joint gluing: when two lobes meet at one cut vertex, tracing each lobe separately can leave mismatched stroke endpoints. We formalize a demand-matching invariant (PTree) across the block-cut tree tracking exact endpoint budgets at every cut vertex, proving valid covers of 2-connected lobes always stitch together cleanly. 2. Pivot-chain engine: from-scratch path concatenation, splitting, cycle opening, and edge switching prove Lovasz's 1968 all-odd theorem plus both 1-even and 2-even junction extensions. 3. Isolating irreducible blocks: we clear odd-order degree-2 contractions, base cases up to 4 dots, trees, and cacti. Any hypothetical counterexample must now be a sturdy 2-connected block on >= 5 dots with >= 3 even junctions, split into H1 (Delta <= 5) and H2 (Delta >= 6)."
+      "problem": "Every time a laser cutter or CNC mill lifts its head to start a new stroke, it wastes cycle time and leaves plunge marks. In 1966, Paul Erdos and Tibor Gallai guessed any connected blueprint can be traced in at most half as many strokes as dots. Sixty years later, the full arbitrary-degree rule is still open, and formal reductions stalled at bottleneck joints where strokes from two halves of a blueprint fail to line up.",
+      "solution": "We built and kernel-verified a 238,513-line Lean 4 proof stack (192 files, zero sorry, backed by 28 million C++ and SAT checks) that solves bottleneck-joint gluing, closes every graph of maximum degree <= 5 (Bonamy-Perrett 2019 + R2.H1), closes every 2-connected block up to 9 vertices across all degrees, and closes every 2-connected block with at most 4 even vertices across all sizes and degrees. This formally reduces the entire conjecture to 2-connected blocks with |V| >= 10, Delta >= 6, and |V_E| >= 5. We also closed 154 of 156 six-even-vertex topologies and multiple Delta = 6 hub families, and are actively working to solve the full conjecture.",
+      "verification": "Root cut-vertex reduction R2 (8,603 lines of Lean 4, zero sorry) passed all CI checks on Left to Solve as PR #134240 and is awaiting merge. Beyond R2, all 192 verified Lean 4 modules (238,513 lines, zero sorry, zero custom axioms, strictly [propext, Classical.choice, Quot.sound]) are published in problems/math/erdos583-path-decomposition/lean/ (PR #15 & PR #29). None of these results have gone through journal peer review yet; everything is open source for review and feedback.",
+      "deeper": "1. Bottleneck-joint gluing (PTree): tracks exact stroke-endpoint budgets across every cut-vertex in the block-cut tree so 2-connected block covers stitch together cleanly. 2. Full Delta <= 5 closure: formalizes Bonamy & Perrett (2019) and HalfClean lifts for C_3 and C_5 triangles, discharging R2.H1 unconditionally. 3. Small blocks & small even cores: closes all 2-connected blocks with |V(B)| <= 9 (all degrees), all connected 8-vertex graphs (HalfClean), and all 2-connected blocks with |V_E(B)| <= 4 (all n, all Delta), formally reducing Erdos #583 to |V| >= 10, Delta >= 6, |V_E| >= 5. 4. Pushing into Delta = 6 and arbitrary Delta: proves 154/156 six-even-vertex topologies, 28/34 five-even-vertex PTree topologies, single and adjacent degree-6 hub families, Chu-Fan-Liu Route-B lifts, and arbitrary-degree ordered-matching elimination."
     }
   },
   {

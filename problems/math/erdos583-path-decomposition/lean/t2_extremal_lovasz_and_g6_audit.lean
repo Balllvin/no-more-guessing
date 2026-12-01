@@ -1,0 +1,12 @@
+import T2ExtremalLovaszAndG6
+
+#print axioms Erdos583.T2ExtremalLovaszAndG6.two_cycles_sharing_vertex_to_three_paths
+#print axioms Erdos583.T2ExtremalLovaszAndG6.two_cycles_arc_kill
+#print axioms Erdos583.T2ExtremalLovaszAndG6.triangle_cycle_kill
+#print axioms Erdos583.T2ExtremalLovaszAndG6.minimal_no_S3_arc
+#print axioms Erdos583.T2ExtremalLovaszAndG6.minimal_no_triangle_cycle_touch
+#print axioms Erdos583.T2ExtremalLovaszAndG6.erdos_583_of_K6MinusEEven_deg4
+#print axioms Erdos583.T2ExtremalLovaszAndG6.eout_forces_VE_subset
+#print axioms Erdos583.T2ExtremalLovaszAndG6.min_cycle_K6_K6e_contradiction
+#print axioms Erdos583.T2ExtremalLovaszAndG6.erdos_583_of_K6_or_K6e_of_split
+#print axioms Erdos583.T2ExtremalLovaszAndG6.erdos_583_of_g_le_six_of_split

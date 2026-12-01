@@ -58,8 +58,13 @@ def check_problem_dir(pdir: str, run_physics: bool, max_seconds: int) -> list[st
             errs.append(f"{rel}: invalid metadata.json ({e})")
             meta = {}
 
-    # Check any Lean files
-    lean_files = sorted(f for f in os.listdir(pdir) if f.endswith(".lean"))
+    # Check any Lean files (both top-level and inside subdirectories like lean/)
+    lean_files = []
+    for root_dir, _dirs, files in os.walk(pdir):
+        for f in sorted(files):
+            if f.endswith(".lean"):
+                lean_files.append(os.path.relpath(os.path.join(root_dir, f), pdir))
+    lean_files.sort()
     for lf in lean_files:
         lpath = os.path.join(pdir, lf)
         src = open(lpath, encoding="utf-8").read()
