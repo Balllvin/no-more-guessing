@@ -7,7 +7,22 @@
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage[labelfont=bf,font=small,skip=9pt]{caption}
+\usepackage{titlesec}
 \usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+
+\linespread{1.07}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\setlength{\intextsep}{16pt plus 4pt minus 2pt}
+\setlength{\floatsep}{16pt plus 4pt minus 2pt}
+\setlength{\skip\footins}{16pt plus 4pt minus 2pt}
+\renewcommand{\footnoterule}{\kern-3pt\hrule width 0.36\textwidth height 0.4pt\kern 7pt}
+\renewcommand{\arraystretch}{1.18}
+\titlespacing*{\section}{0pt}{22pt plus 4pt minus 2pt}{9pt plus 2pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{15pt plus 3pt minus 2pt}{6pt plus 1pt minus 1pt}
+\titlespacing*{\subsubsection}{0pt}{11pt plus 2pt minus 1pt}{4pt plus 1pt}
+\setlist{itemsep=4pt,topsep=6pt}
 
 \definecolor{navy}{RGB}{27,54,93}
 \definecolor{codebg}{RGB}{248,250,252}
@@ -512,7 +527,7 @@ Running the official verification harness (\code{tools/oma.sh check}) on \code{i
   \item \textbf{Verdict:} \code{ACCEPTED: kernel accepted; axioms within} \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
   \item \textbf{Target theorem:} \code{OMA.disproof : }$\neg$\code{ (type\_of\% @OMA.S\_itp\_broadcast\_channel.main)}.
   \item \textbf{Wall-clock build time:} $337.7\,\mathrm{s}$ ($5.6$ minutes) end-to-end pure kernel checking on Apple Silicon, with zero \code{sorry} and zero \code{native\_decide}.
-  \item \textbf{Independent reproducibility:} Both the modular Lean sources, certificate generator scripts (\code{gen\_d3\_data.py}, \code{gen\_d3\_lean.py}, \code{assemble\_final.py}), and the standalone file are archived in PR~\#171042 of \code{lefttosolve2/open-math-agents}.
+  \item \textbf{Independent reproducibility:} The standalone verified file \code{itp-broadcast-channel.lean} is submitted in PR~\#171042 of \code{lefttosolve2/open-math-agents} and mirrored alongside this preprint in \url{https://github.com/Balllvin/no-more-guessing}.
 \end{itemize}
 
 \section{Discussion}
