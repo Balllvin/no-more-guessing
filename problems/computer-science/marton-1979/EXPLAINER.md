@@ -16,7 +16,7 @@ That 818x reduction matters because a 4.73 million box floating-point search is 
 
 ### Exact results vs. August 2026 literature (`arXiv:2608.19869`)
 
-Our counterexample channel `M6` has 3 inputs (`0, 1, 2`) and 3 outputs per receiver, with exact rational transition probabilities over denominator 300:
+Our counterexample channel `W_sym` (a symmetric 3-input, 3-output broadcast channel) has exact rational transition probabilities over denominator 300:
 
 - Receiver 1 transition matrix `KY = [[100, 100, 100], [225, 12, 63], [15, 165, 120]] / 300`.
 - Receiver 2 transition matrix `KZ = [[100, 100, 100], [15, 165, 120], [225, 12, 63]] / 300`, obtained from `KY` by swapping inputs 1 and 2.

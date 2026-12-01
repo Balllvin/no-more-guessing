@@ -57,7 +57,7 @@
 \title{\textbf{A Pure-Kernel Lean 4 Disproof of Marton's 1979\\ Broadcast Channel Conjecture}}
 
 \author{
-  Alvin Stark\thanks{Machine-verified preprint (not yet peer-reviewed by a journal). Discovery of the symmetric channel $M_6$, tightening of the interval branch-and-bound relaxations, and full formalization in Lean~4 were carried out in collaboration with Antigravity (Google DeepMind) powered by Gemini 4 Neon. All theorems and numerical certificates are verified from scratch inside the Lean~4 kernel (\code{leanprover/lean4:v4.33.1}) with zero external trust assumptions beyond Lean's three standard axioms. Code and preprint: \url{https://github.com/Balllvin/no-more-guessing}; upstream verification artifact: \url{https://github.com/lefttosolve2/open-math-agents/pull/171042}.}
+  Balllvin\thanks{Pseudonym (not the author's real name). Machine-verified preprint (not yet peer-reviewed by a journal). Discovery of the symmetric channel $W_{\mathrm{sym}}$, tightening of the interval branch-and-bound relaxations, and full formalization in Lean~4 were carried out in collaboration with Antigravity (Google DeepMind) powered by Gemini 4 Neon. All theorems and numerical certificates are verified from scratch inside the Lean~4 kernel (\code{leanprover/lean4:v4.33.1}) with zero external trust assumptions beyond Lean's three standard axioms. Code and preprint: \url{https://github.com/Balllvin/no-more-guessing}; upstream verification artifact: \url{https://github.com/lefttosolve2/open-math-agents/pull/171042}.}
 }
 
 \date{December 2026}
@@ -68,7 +68,7 @@
 \begin{abstract}
 Whether Marton's 1979 inner bound equals the capacity region of every two-receiver discrete memoryless broadcast channel remained open for 47 years until Huang, Liu, and Liu (\texttt{arXiv:2608.19869}, August 2026) constructed a finite counterexample certified by external 192-bit/320-bit MPFR scripts over $4{,}729{,}704$ interval boxes. Because the separation in that construction is $2.828 \times 10^{-6}$ nats and relies on unverified floating-point and multi-precision C++/Python code alongside hand-checked cardinality and gradient-shaping proofs, independent machine verification inside a proof assistant kernel is desirable.
 
-We construct a new symmetric ternary broadcast channel $M_6$ with small rational transition entries over denominator $300$, together with a ten-parameter rational two-letter witness $M_{6,P_2}$ over denominator $10^6$, and formally prove inside the pure Lean~4 kernel that Marton's inner bound is strictly smaller than the capacity region for a finite input-shaped lift of $M_6$. Relative to \texttt{arXiv:2608.19869}, $M_6$ achieves a $12.13\times$ larger true two-letter fixed-input separation ($3.431 \times 10^{-5}$ nats continuous, $3.428 \times 10^{-5}$ nats rational) and reduces the global single-letter branch-and-bound certificate by $818\times$ to $5{,}779$ terminal leaves ($11{,}552$ total tree nodes) across six symmetry-reduced classes. Every step, including operational two-letter blocking, a zero-calculus proof of the cardinality bound $|\cU| + |\cV| \le |\cX| + 1$, five-orbit symmetry classification, marginal cutoff, single-component gradient shaping, and $2^{32}$-scaled pure-\code{Nat} interval arithmetic with double-pair $q\log q$ cancellation, is verified from scratch in a single $511.00\,\mathrm{KiB}$ Lean~4 file (\code{itp-broadcast-channel.lean}) in $5.6$ minutes without \code{native\_decide} and using only the standard axioms \code{[propext, Classical.choice, Quot.sound]}.
+We construct a new symmetric ternary broadcast channel $W_{\mathrm{sym}}$ with small rational transition entries over denominator $300$, together with a ten-parameter rational two-letter witness $P_{\mathrm{sym}}^{(2)}$ over denominator $10^6$, and formally prove inside the pure Lean~4 kernel that Marton's inner bound is strictly smaller than the capacity region for a finite input-shaped lift of $W_{\mathrm{sym}}$. Relative to \texttt{arXiv:2608.19869}, $W_{\mathrm{sym}}$ achieves a $12.13\times$ larger true two-letter fixed-input separation ($3.431 \times 10^{-5}$ nats continuous, $3.428 \times 10^{-5}$ nats rational) and reduces the global single-letter branch-and-bound certificate by $818\times$ to $5{,}779$ terminal leaves ($11{,}552$ total tree nodes) across six symmetry-reduced classes. Every step, including operational two-letter blocking, a zero-calculus proof of the cardinality bound $|\cU| + |\cV| \le |\cX| + 1$, five-orbit symmetry classification, marginal cutoff, single-component gradient shaping, and $2^{32}$-scaled pure-\code{Nat} interval arithmetic with double-pair $q\log q$ cancellation, is verified from scratch in a single $511.00\,\mathrm{KiB}$ Lean~4 file (\code{itp-broadcast-channel.lean}) in $5.6$ minutes without \code{native\_decide} and using only the standard axioms \code{[propext, Classical.choice, Quot.sound]}.
 \end{abstract}
 
 \section{Introduction}
@@ -80,7 +80,7 @@ Two structural tools made global analysis of Marton's sum rate feasible for tern
 
 The disproof in \cite{HuangLiuLiu2026} constructs an asymmetric $3 \times 3 \times 3$ channel whose transition entries carry $12$ decimal digits, certifies a fixed-input two-letter separation of $2.828 \times 10^{-6}$ nats using an external 192-bit MPFR branch-and-bound certificate covering $4{,}729{,}704$ interval boxes across $81$ labelled $2 \times 2$ maps plus $2$ one-sided branches, and lifts the fixed-input separation to an unconstrained DMBC via a two-component gradient-shaping mixture verified in 320-bit MPFR C++ code. While reproducible via external scripts, a separation of $2.8 \times 10^{-6}$ nats leaves a narrow margin against implementation bugs in directed-rounding routines, omitted boundary cases in branch-and-bound subdivision, or subtle gaps in the analytic reduction from operational coding to finite-dimensional simplex optimization.
 
-This paper closes that verification gap completely. We present a new symmetric ternary broadcast channel $M_6$ and an end-to-end disproof of Marton's conjecture formally verified inside the Lean~4 kernel (\code{leanprover/lean4:v4.33.1} with Mathlib \cite{deMouraUllrich2021,Mathlib2020}). The final proof artifact is a single self-contained Lean file, \code{itp-broadcast-channel.lean} ($523{,}263$ bytes, $8{,}166$ lines), accepted by the official verification harness (\code{tools/oma.sh check}) with zero \code{sorry}, zero \code{native\_decide}, and axioms restricted strictly to \code{[propext, Classical.choice, Quot.sound]}.
+This paper closes that verification gap completely. We present a new symmetric ternary broadcast channel $W_{\mathrm{sym}}$ and an end-to-end disproof of Marton's conjecture formally verified inside the Lean~4 kernel (\code{leanprover/lean4:v4.33.1} with Mathlib \cite{deMouraUllrich2021,Mathlib2020}). The final proof artifact is a single self-contained Lean file, \code{itp-broadcast-channel.lean} ($523{,}263$ bytes, $8{,}166$ lines), accepted by the official verification harness (\code{tools/oma.sh check}) with zero \code{sorry}, zero \code{native\_decide}, and axioms restricted strictly to \code{[propext, Classical.choice, Quot.sound]}.
 
 \begin{theorem}[Main formalized theorem: \code{OMA.disproof}]
 \label{thm:main}
@@ -99,13 +99,13 @@ In particular, the formalized conjecture \code{OMA.S\_itp\_broadcast\_channel.ma
 
 \begin{table}[t]
 \centering
-\caption{Quantitative comparison between Huang--Liu--Liu (\texttt{arXiv:2608.19869}) and our pure-kernel Lean~4 disproof using the symmetric channel $M_6$. All rates and gaps are in nats.}
+\caption{Quantitative comparison between Huang--Liu--Liu (\texttt{arXiv:2608.19869}) and our pure-kernel Lean~4 disproof using the symmetric channel $W_{\mathrm{sym}}$. All rates and gaps are in nats.}
 \label{tab:comparison}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Metric & Huang--Liu--Liu \cite{HuangLiuLiu2026} & This work ($M_6$, Lean~4) \\
+Metric & Huang--Liu--Liu \cite{HuangLiuLiu2026} & This work ($W_{\mathrm{sym}}$, Lean~4) \\
 \midrule
 Base channel symmetry & Asymmetric ($12$-digit decimals) & $Y \leftrightarrow Z$ symmetric (denom.\ $300$) \\
 Dual weight $\alpha$ & $0.546388044486$ & $1/2$ (exact) \\
@@ -124,7 +124,7 @@ Verification time & External replay scripts & $337.7\,\mathrm{s}$ ($5.6\,\mathrm
 
 Table~\ref{tab:comparison} and Figure~\ref{fig:comparison} summarize the structural improvements that made pure-kernel verification possible. Naive interval arithmetic over $4.7 \times 10^6$ boxes would be far too slow for Lean's definitional kernel reduction. Four mathematical and algorithmic ingredients shrink the computation by nearly three orders of magnitude:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Symmetric rational channel $M_6$:} Enforcing $K_Z(z \mid x) = K_Y(\tau(x), z)$ for the transposition $\tau = (1\;2)$ fixes $\alpha = 1/2$, collapses the input-shaping lift to a single component on $x = 0$, eliminates time-sharing between two unequal Marton bounds ($L_0 = L_1$ automatically), and enlarges the true two-letter gap by $12.13\times$ over \cite{HuangLiuLiu2026}.
+  \item \textbf{Symmetric rational channel $W_{\mathrm{sym}}$:} Enforcing $K_Z(z \mid x) = K_Y(\tau(x), z)$ for the transposition $\tau = (1\;2)$ fixes $\alpha = 1/2$, collapses the input-shaping lift to a single component on $x = 0$, eliminates time-sharing between two unequal Marton bounds ($L_0 = L_1$ automatically), and enlarges the true two-letter gap by $12.13\times$ over \cite{HuangLiuLiu2026}.
   \item \textbf{Five-orbit symmetry and marginal cutoff:} Quotienting all $81$ deterministic $2 \times 2$ maps by $S_2 \times S_2 \times \mathbb{Z}_2$ reduces the global verification to one $2$-simplex branch (\code{supU}) and five $3$-simplex orbits (\code{orb0}--\code{orb4}), with an additional $p(1,0) \le p(0,1)$ cut on \code{orb2}. A four-line mutual-information bound eliminates all boxes with any marginal below $\delta_{\mathrm{marg}} = 236 / 10^7$.
   \item \textbf{Double-pair $q \log q$ cancellation:} Near small marginals, standard tangent/secant bounds suffer a $1/q$ curvature blowup from $H(U,V) - H(U,Y) - H(V,Z)$. Grouping each $U$-row (or $V$-column) by its marginal $q = p_a + p_b$ cancels $q \log q$ algebraically, converting the conditional entropy difference into a smooth one-dimensional concave-plus-convex bound controlled by a pure-\code{Nat} approximate sigmoid.
   \item \textbf{Pure-\code{Nat} fixed-point arithmetic and 54-bit chunking:} All transcendental evaluations run in exact unsigned \code{Nat} arithmetic at scale $\SC = 2^{32}$ using a 64-entry telescoping table for $\log(1 + b/64)$ and 4th-order Taylor bounds. Packing 18 three-bit tree instructions into 54-bit machine-word \code{Nat} chunks eliminates $O(N^2)$ bignum division in Lean's WHNF reducer, allowing the entire $5{,}779$-leaf certificate to verify by \code{rfl} in $5.6$ minutes.
@@ -133,11 +133,11 @@ Table~\ref{tab:comparison} and Figure~\ref{fig:comparison} summarize the structu
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_certificate_comparison.pdf}
-  \caption{Comparison between Huang--Liu--Liu (\texttt{arXiv:2608.19869}) and our verified $M_6$ construction. (a) Fixed-input two-letter separation in units of $10^{-5}$ nats: $M_6$ achieves a $12.13\times$ larger true gap ($3.431 \times 10^{-5}$ nats continuous, $3.428 \times 10^{-5}$ nats for the rational witness $M_{6,P_2}$), leaving ample room to relax the certified single-letter dual ceiling $B_0$ while retaining a strict $4.390 \times 10^{-6}$-nat certified gap. (b) Global single-letter certificate size on a log scale: symmetry reduction, marginal cutoff, and $q \log q$ cancellation reduce $4{,}729{,}704$ boxes to $5{,}779$ terminal leaves ($11{,}552$ total tree nodes).}
+  \caption{Comparison between Huang--Liu--Liu (\texttt{arXiv:2608.19869}) and our verified $W_{\mathrm{sym}}$ construction. (a) Fixed-input two-letter separation in units of $10^{-5}$ nats: $W_{\mathrm{sym}}$ achieves a $12.13\times$ larger true gap ($3.431 \times 10^{-5}$ nats continuous, $3.428 \times 10^{-5}$ nats for the rational witness $P_{\mathrm{sym}}^{(2)}$), leaving ample room to relax the certified single-letter dual ceiling $B_0$ while retaining a strict $4.390 \times 10^{-6}$-nat certified gap. (b) Global single-letter certificate size on a log scale: symmetry reduction, marginal cutoff, and $q \log q$ cancellation reduce $4{,}729{,}704$ boxes to $5{,}779$ terminal leaves ($11{,}552$ total tree nodes).}
   \label{fig:comparison}
 \end{figure}
 
-The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records the exact Lean formalization of the broadcast channel capacity region, Marton's inner bound, and the operational two-letter blocking lemma. Section~\ref{sec:m6} presents the channel $M_6$, the rational witness $M_{6,P_2}$, and the single-component input-shaping lift. Section~\ref{sec:cardinality} proves the zero-calculus cardinality bound, five-orbit symmetry classification, and marginal cutoff. Section~\ref{sec:bnb} details the $2^{32}$-scaled integer interval verifier, the $q \log q$ cancellation identity, and the $5{,}779$-leaf certificate. Section~\ref{sec:lean} describes the Lean~4 kernel architecture, 54-bit chunk encoding, and audit results, and Section~\ref{sec:discussion} discusses implications for formalized information theory.
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records the exact Lean formalization of the broadcast channel capacity region, Marton's inner bound, and the operational two-letter blocking lemma. Section~\ref{sec:wsym} presents the channel $W_{\mathrm{sym}}$, the rational witness $P_{\mathrm{sym}}^{(2)}$, and the single-component input-shaping lift. Section~\ref{sec:cardinality} proves the zero-calculus cardinality bound, five-orbit symmetry classification, and marginal cutoff. Section~\ref{sec:bnb} details the $2^{32}$-scaled integer interval verifier, the $q \log q$ cancellation identity, and the $5{,}779$-leaf certificate. Section~\ref{sec:lean} describes the Lean~4 kernel architecture, 54-bit chunk encoding, and audit results, and Section~\ref{sec:discussion} discusses implications for formalized information theory.
 
 \section{Formal Problem Statement and Two-Letter Blocking}
 \label{sec:prelim}
@@ -191,16 +191,16 @@ Then \code{OMA.S\_itp\_broadcast\_channel.main} is false.
 Assume the conjecture holds. By (ii) applied to $W^{\otimes 2}$, $(R_1, R_2) \in \mathrm{bcCapacityRegion}(W^{\otimes 2})$. By Lemma~\ref{lem:blocking}, $(R_1/2, R_2/2) \in \mathrm{bcCapacityRegion}(W) = \mathrm{martonInnerBound}(W)$. By (i) and closedness of $\{p : p_1 + p_2 \le C\}$, we obtain $R_1/2 + R_2/2 \le C$, contradicting $R_1 + R_2 > 2C$.
 \end{proof}
 
-\section{The Symmetric Channel \texorpdfstring{$M_6$}{M6} and Input-Shaping Lift}
-\label{sec:m6}
+\section{The Symmetric Channel \texorpdfstring{$W_{\mathrm{sym}}$}{W\_sym} and Input-Shaping Lift}
+\label{sec:wsym}
 
-Starting from the asymmetric counterexample in \cite{HuangLiuLiu2026}, we performed a targeted search over $Y \leftrightarrow Z$ symmetric ternary channels with small rational denominators, optimizing directly for the finite two-letter Marton gap while maintaining a healthy margin against all competing $2 \times 2$ orbits and one-sided superposition branches. This search produced the channel $M_6$.
+Starting from the asymmetric counterexample in \cite{HuangLiuLiu2026}, we performed a targeted search over $Y \leftrightarrow Z$ symmetric ternary channels with small rational denominators, optimizing directly for the finite two-letter Marton gap while maintaining a healthy margin against all competing $2 \times 2$ orbits and one-sided superposition branches. This search produced the symmetric channel $W_{\mathrm{sym}}$ (named \code{M6\_W} in the modular Lean source).
 
-\subsection{Channel definition and two-letter witness \texorpdfstring{$M_{6,P_2}$}{M6\_P2}}
+\subsection{Channel definition and two-letter witness \texorpdfstring{$P_{\mathrm{sym}}^{(2)}$}{P\_sym\textasciicircum(2)}}
 
-Let $\cX = \cY = \cZ = \{0, 1, 2\}$, and let $\tau : \{0,1,2\} \to \{0,1,2\}$ be the involution swapping $1 \leftrightarrow 2$ and fixing $0$ (\code{swap12}). Define the product-marginal broadcast channel $M_6(y,z \mid x) = K_Y(y \mid x) K_Z(z \mid x)$ with common denominator $300$:
+Let $\cX = \cY = \cZ = \{0, 1, 2\}$, and let $\tau : \{0,1,2\} \to \{0,1,2\}$ be the involution swapping $1 \leftrightarrow 2$ and fixing $0$ (\code{swap12}). Define the product-marginal broadcast channel $W_{\mathrm{sym}}(y,z \mid x) = K_Y(y \mid x) K_Z(z \mid x)$ with common denominator $300$:
 \begin{equation}
-\label{eq:m6-matrices}
+\label{eq:wsym-matrices}
   K_Y = \frac{1}{300}\begin{pmatrix}
     100 & 100 & 100 \\
     225 &  12 &  63 \\
@@ -213,9 +213,9 @@ Let $\cX = \cY = \cZ = \{0, 1, 2\}$, and let $\tau : \{0,1,2\} \to \{0,1,2\}$ be
     225 &  12 &  63
   \end{pmatrix}.
 \end{equation}
-Every entry of $K_Y$ and $K_Z$ lies in $[c_{\mathrm{lo}}, c_{\mathrm{hi}}] = [12/300, 225/300] = [1/25, 3/4]$, and the exact symmetry $K_Z(x, y) = K_Y(\tau(x), y)$ holds. We pair $M_6$ with the symmetric dual multiplier vector and target input distribution:
+Every entry of $K_Y$ and $K_Z$ lies in $[c_{\mathrm{lo}}, c_{\mathrm{hi}}] = [12/300, 225/300] = [1/25, 3/4]$, and the exact symmetry $K_Z(x, y) = K_Y(\tau(x), y)$ holds. We pair $W_{\mathrm{sym}}$ with the symmetric dual multiplier vector and target input distribution:
 \begin{equation}
-\label{eq:m6-params}
+\label{eq:wsym-params}
   a = \left(0,\, -\frac{4597}{12500},\, -\frac{4597}{12500}\right),
   \qquad
   p^* = \frac{1}{10^6}(714{,}764,\; 142{,}618,\; 142{,}618).
@@ -230,7 +230,7 @@ On the single-letter side, the dual functional at $\alpha = 1/2$ in nats is
 \label{eq:dualG}
   G(R) := \frac{1}{2} H(Y) + \frac{1}{2} H(Z) + H(U,V) - H(U,Y) - H(V,Z) + \sum_{x=0}^2 R_X(x)\, a(x),
 \end{equation}
-evaluated on any pmf $R$ over $\cU \times \cV \times \{0,1,2\}$. On $M_6$, the global maximizer of $G(R)$ lies on the non-rectangular $2 \times 2$ map $f(u,v) = \bigl(\begin{smallmatrix}0&1\\2&0\end{smallmatrix}\bigr)$ (orbit \code{orb2}), attaining
+evaluated on any pmf $R$ over $\cU \times \cV \times \{0,1,2\}$. On $W_{\mathrm{sym}}$, the global maximizer of $G(R)$ lies on the non-rectangular $2 \times 2$ map $f(u,v) = \bigl(\begin{smallmatrix}0&1\\2&0\end{smallmatrix}\bigr)$ (orbit \code{orb2}), attaining
 \[
   G^* = \max_R G(R) \approx -1.0896704184\text{ nats}
   \;\text{ at }\;
@@ -243,7 +243,7 @@ with $I(U;V \mid X) \approx 0.047758$ nats $> 0$ (refuting the Markovity conject
 \end{equation}
 which sits $1.4918 \times 10^{-5}$ nats above $G^*$.
 
-On the two-letter side, define the auxiliary alphabets $|\cW| = 2$, $|\cU| = |\cV| = 4$ and the deterministic map $\phi_4 : \{0,1,2,3\} \to \{0,1,2\}$ sending $0,3 \mapsto 0$, $1 \mapsto 1$, $2 \mapsto 2$. Our rational witness $M_{6,P_2}$ (denominator $D = 10^6$) splits into two branches conditioned on $W \in \{0,1\}$:
+On the two-letter side, define the auxiliary alphabets $|\cW| = 2$, $|\cU| = |\cV| = 4$ and the deterministic map $\phi_4 : \{0,1,2,3\} \to \{0,1,2\}$ sending $0,3 \mapsto 0$, $1 \mapsto 1$, $2 \mapsto 2$. Our rational witness $P_{\mathrm{sym}}^{(2)}$ (denominator $D = 10^6$, defined as \code{M6\_P2} in the modular Lean source) splits into two branches conditioned on $W \in \{0,1\}$:
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt]
   \item For $W = 0$ (total mass $844{,}991 / 10^6$), write $u = 2 u_1 + u_2$ and $v = 2 v_1 + v_2$ with $u_k, v_k \in \{0,1\}$, let $i = 2 u_1 + v_1$ and $j = 2 u_2 + v_2$, and set $(X_1, X_2) = (\phi_4(i), \phi_4(j))$. The $16$ cell masses are invariant under $(i,j) \mapsto (j,i)$ and $1 \leftrightarrow 2$, taking only $7$ distinct integer values:
   \[
@@ -254,12 +254,12 @@ On the two-letter side, define the auxiliary alphabets $|\cW| = 2$, $|\cU| = |\c
     d_0 = 474,\quad d_1 = d_2 = 23{,}437,\quad d_3 = 107{,}661.
   \]
 \end{itemize}
-Figure~\ref{fig:m6} displays $K_Y$, $K_Z$, and the full $M_{6,P_2}$ table. Direct integer summation in Lean (\code{M6\_hP2}, \code{M6\_hX1}, \code{M6\_hX2}) proves that $M_{6,P_2}$ sums to $1$ and has exact single-letter input marginals $P_{X_1} = P_{X_2} = p^*$. By the exact $Y \leftrightarrow Z$ symmetry of $M_6$ and $M_{6,P_2}$, the two Marton sum-rate expressions in nats satisfy $L_0(M_{6,P_2}) = L_1(M_{6,P_2}) \approx 0.226089876152$ nats, yielding:
+Figure~\ref{fig:wsym} displays $K_Y$, $K_Z$, and the full $P_{\mathrm{sym}}^{(2)}$ table. Direct integer summation in Lean (\code{M6\_hP2}, \code{M6\_hX1}, \code{M6\_hX2}) proves that $P_{\mathrm{sym}}^{(2)}$ sums to $1$ and has exact single-letter input marginals $P_{X_1} = P_{X_2} = p^*$. By the exact $Y \leftrightarrow Z$ symmetry of $W_{\mathrm{sym}}$ and $P_{\mathrm{sym}}^{(2)}$, the two Marton sum-rate expressions in nats satisfy $L_0(P_{\mathrm{sym}}^{(2)}) = L_1(P_{\mathrm{sym}}^{(2)}) \approx 0.226089876152$ nats, yielding:
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{True separation (exact $G^*$):} $L_0(M_{6,P_2}) - 2 U_B(G^*, p^*) = 3.4279 \times 10^{-5}$ nats ($4.945 \times 10^{-5}$ bits), which is $12.12\times$ larger than the $2.828 \times 10^{-6}$-nat separation of \cite{HuangLiuLiu2026}. Allowing continuous weights on the same $10$-orbit ansatz gives $3.4309 \times 10^{-5}$ nats ($12.13\times$).
+  \item \textbf{True separation (exact $G^*$):} $L_0(P_{\mathrm{sym}}^{(2)}) - 2 U_B(G^*, p^*) = 3.4279 \times 10^{-5}$ nats ($4.945 \times 10^{-5}$ bits), which is $12.12\times$ larger than the $2.828 \times 10^{-6}$-nat separation of \cite{HuangLiuLiu2026}. Allowing continuous weights on the same $10$-orbit ansatz gives $3.4309 \times 10^{-5}$ nats ($12.13\times$).
   \item \textbf{Certified separation (relaxed $B_0$):} Evaluating all eight rational entropy sums using our verified $2^{32}$-scaled \code{negLogLo}/\code{negLogHi} bounds (\code{M6\_hgap}) proves
   \[
-    2\, U_B(B_0, p^*) \le 0.226085440682 < 0.226089830797 \le \min(L_0(M_{6,P_2}), L_1(M_{6,P_2})),
+    2\, U_B(B_0, p^*) \le 0.226085440682 < 0.226089830797 \le \min\bigl(L_0(P_{\mathrm{sym}}^{(2)}),\, L_1(P_{\mathrm{sym}}^{(2)})\bigr),
   \]
   giving a Lean-kernel-certified positive gap of $4.3901 \times 10^{-6}$ nats ($6.3336 \times 10^{-6}$ bits).
 \end{itemize}
@@ -267,13 +267,13 @@ Figure~\ref{fig:m6} displays $K_Y$, $K_Z$, and the full $M_{6,P_2}$ table. Direc
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_m6_channel.pdf}
-  \caption{The symmetric ternary broadcast channel $M_6$ and its two-letter witness $M_{6,P_2}$. (a)--(b) Exact rational marginal transition matrices $K_Y$ and $K_Z$ over denominator $300$, satisfying $K_Z(x,\cdot) = K_Y(\tau(x),\cdot)$. (c) Exact integer masses (over $D = 10^6$) and deterministic encoder pairs $(x_1, x_2)$ of $M_{6,P_2}$ on branches $W=0$ and $W=1$, achieving exact coordinate marginals $P_{X_1} = P_{X_2} = (714{,}764,\, 142{,}618,\, 142{,}618)/10^6$.}
-  \label{fig:m6}
+  \caption{The symmetric ternary broadcast channel $W_{\mathrm{sym}}$ and its two-letter witness $P_{\mathrm{sym}}^{(2)}$. (a)--(b) Exact rational marginal transition matrices $K_Y$ and $K_Z$ over denominator $300$, satisfying $K_Z(x,\cdot) = K_Y(\tau(x),\cdot)$. (c) Exact integer masses (over $D = 10^6$) and deterministic encoder pairs $(x_1, x_2)$ of $P_{\mathrm{sym}}^{(2)}$ on branches $W=0$ and $W=1$, achieving exact coordinate marginals $P_{X_1} = P_{X_2} = (714{,}764,\, 142{,}618,\, 142{,}618)/10^6$.}
+  \label{fig:wsym}
 \end{figure}
 
 \subsection{Single-component input-shaping lift}
 
-The separation above holds at the fixed input distribution $p^*$: for $U_B(p) := \frac{1}{2} H(p K_Y) + \frac{1}{2} H(p K_Z) - \langle p, a \rangle + B_0$, we have $2 U_B(p^*) < \min(L_0, L_1)$, yet $U_B(p)$ itself is not maximized at $p^*$. To remove the input constraint, Huang, Liu, and Liu \cite{HuangLiuLiu2026} introduced a receiver-revealed mixture with two shaping components acting on two coordinates of $\cX$. Because $M_6$, $a$, and $p^*$ are all symmetric under $\tau = (1\;2)$, the supporting gradient of $U_B$ at $p^*$ already satisfies $g_1 = g_2 > g_0$:
+The separation above holds at the fixed input distribution $p^*$: for $U_B(p) := \frac{1}{2} H(p K_Y) + \frac{1}{2} H(p K_Z) - \langle p, a \rangle + B_0$, we have $2 U_B(p^*) < \min(L_0, L_1)$, yet $U_B(p)$ itself is not maximized at $p^*$. To remove the input constraint, Huang, Liu, and Liu \cite{HuangLiuLiu2026} introduced a receiver-revealed mixture with two shaping components acting on two coordinates of $\cX$. Because $W_{\mathrm{sym}}$, $a$, and $p^*$ are all symmetric under $\tau = (1\;2)$, the supporting gradient of $U_B$ at $p^*$ already satisfies $g_1 = g_2 > g_0$:
 \[
   g_x := -\frac{1}{2} \sum_{y=0}^2 K_Y(x,y) \ln q_Y^*(y) - \frac{1}{2} \sum_{z=0}^2 K_Z(x,z) \ln q_Z^*(z) - a(x),
 \]
@@ -303,7 +303,7 @@ Suppose $K_Y > 0$, $K_Z(x,y) = K_Y(\tau(x), y)$, $a(\tau(x)) = a(x)$, $p^*$ is a
 By nonnegativity of Kullback--Leibler divergence $\kl(p K_Y \,\|\, q_Y^*) \ge 0$ and $\kl(p K_Z \,\|\, q_Z^*) \ge 0$, we have $U_B(p) \le B_0 + \sum_x p(x) g_x$ with equality at $p^*$. Likewise, binary KL nonnegativity gives $h_2(p_0) \le -p_0 \ln p^*_0 - (1 - p_0) \ln(1 - p^*_0)$ with equality at $p^*_0$. Because $g_1 = g_2$ and $p_1 + p_2 = 1 - p_0$, the combined affine upper bound depends on $p$ only through $p_0$, with slope $\lambda_N (g_0 - g_1) + (1 - \lambda_N) D_N = 0$ by the choice of $\lambda_N$. Hence the affine upper bound is constant on $\DeltaSimp{3}$ and agrees with the objective at $p^*$.
 \end{proof}
 
-On the two-letter channel $\widetilde{W}_{N,\lambda_N}^{\otimes 2}$, we draw $K_1, K_2 \sim \mathrm{Unif}(\mathrm{Fin}\,N)$ independently of $M_{6,P_2}$ and append $(K_1, K_2)$ to the common auxiliary variable (\code{shapedBC\_2letter\_witness\_mem}). Because $\delta_N := 1 - \lambda_N = c / (D_N + c) = O(1 / \ln N)$, the $O(\delta_N \ln N)$ terms match $2(1-\lambda_N) p^*_0 \ln N$ identically on both sides of the two-letter inequality, while all remaining cross-terms are $O(\delta_N)$. Choosing $N$ large enough that $\delta_N K < \mathrm{gap}/2$ (for an explicit constant $K$ in \code{modC2\_twoletter\_disproof.lean}) preserves a strictly positive separation on $\widetilde{W}_{N,\lambda_N}$, and Theorem~\ref{thm:reduction} yields \code{OMA.disproof}.
+On the two-letter channel $\widetilde{W}_{N,\lambda_N}^{\otimes 2}$, we draw $K_1, K_2 \sim \mathrm{Unif}(\mathrm{Fin}\,N)$ independently of $P_{\mathrm{sym}}^{(2)}$ and append $(K_1, K_2)$ to the common auxiliary variable (\code{shapedBC\_2letter\_witness\_mem}). Because $\delta_N := 1 - \lambda_N = c / (D_N + c) = O(1 / \ln N)$, the $O(\delta_N \ln N)$ terms match $2(1-\lambda_N) p^*_0 \ln N$ identically on both sides of the two-letter inequality, while all remaining cross-terms are $O(\delta_N)$. Choosing $N$ large enough that $\delta_N K < \mathrm{gap}/2$ (for an explicit constant $K$ in \code{modC2\_twoletter\_disproof.lean}) preserves a strictly positive separation on $\widetilde{W}_{N,\lambda_N}$, and Theorem~\ref{thm:reduction} yields \code{OMA.disproof}.
 
 \section{Cardinality Reduction, Five-Orbit Symmetry, and Cutoff}
 \label{sec:cardinality}
@@ -391,7 +391,7 @@ where $\mathrm{supV}(p) = \mathrm{supU}(K_Z, K_Y, a, p) = \mathrm{supU}(K_Y, K_Z
 since $\kl(P_{Y \mid U=1} \,\|\, r) = 0$ and $\kl(P_Y \,\|\, r) \ge 0$ (\code{miN\_UY\_le\_marg\_mul\_log}). Every conditional output probability lies in $[c_{\mathrm{lo}}, c_{\mathrm{hi}}]$, so $P_{Y \mid U=0}(y) / P_{Y \mid U=1}(y) \le c_{\mathrm{hi}} / c_{\mathrm{lo}}$, giving $I(U; Y) \le P(U=0) \ln(c_{\mathrm{hi}} / c_{\mathrm{lo}}) \le \delta_{\mathrm{marg}} D_{\max}$.
 \end{proof}
 
-For $M_6$, we have $c_{\mathrm{lo}} = 12/300$, $c_{\mathrm{hi}} = 225/300$, and $\ln(75/4) \approx 2.931194 \le 294/100 =: D_{\max}$ (certified in \code{M6\_D\_max}). Setting $S_{\mathrm{sup}} = -1{,}089{,}725 / 10^6$ and $\delta_{\mathrm{marg}} = 236 / 10^7 = 2.36 \times 10^{-5}$ gives
+For $W_{\mathrm{sym}}$, we have $c_{\mathrm{lo}} = 12/300$, $c_{\mathrm{hi}} = 225/300$, and $\ln(75/4) \approx 2.931194 \le 294/100 =: D_{\max}$ (certified in \code{M6\_D\_max}). Setting $S_{\mathrm{sup}} = -1{,}089{,}725 / 10^6$ and $\delta_{\mathrm{marg}} = 236 / 10^7 = 2.36 \times 10^{-5}$ gives
 \[
   S_{\mathrm{sup}} + \delta_{\mathrm{marg}} D_{\max} = -1.089725 + 6.9384 \times 10^{-5} = -1.089655616 \le -1.0896555 = B_0
 \]
@@ -515,7 +515,7 @@ Module & Lines & Bytes & Formalized content \\
 \texttt{modD1\_log\_sound.lean} & $808$ & $48{,}115$ & $2^{32}$-scaled \texttt{negLogLo}/\texttt{negLogHi}, $64$-entry telescoping table, Taylor proofs \\
 \texttt{modD2a.lean} & $2{,}140$ & $132{,}907$ & Pure-\texttt{Nat} verifier (\texttt{evalSupNat}, \texttt{evalSideNat}, \texttt{checkChunks}), secant/LP proofs \\
 \texttt{modD2b.lean} & $1{,}111$ & $80{,}233$ & Soundness of \texttt{CancelU}/\texttt{CancelV}, \texttt{checkChunks\_sound}, \texttt{Box4Pred} wrappers \\
-\texttt{modD3\_m6\_disproof.lean} & $1{,}002$ & $81{,}743$ & $M_6$ channel, $5{,}779$-leaf \texttt{rfl} certs, $M_{6,P_2}$ $8$-sum gap, \texttt{OMA.disproof} \\
+\texttt{modD3\_m6\_disproof.lean} & $1{,}002$ & $81{,}743$ & $W_{\mathrm{sym}}$ channel, $5{,}779$-leaf \texttt{rfl} certs, $P_{\mathrm{sym}}^{(2)}$ $8$-sum gap, \texttt{OMA.disproof} \\
 \midrule
 \textbf{Total (modular source)} & $\mathbf{12{,}562}$ & $\mathbf{800{,}741}$ & Assembled file: $8{,}166$ lines, $523{,}263$ bytes ($511.00\,\mathrm{KiB}$) \\
 \bottomrule
@@ -535,11 +535,11 @@ Running the official verification harness (\code{tools/oma.sh check}) on \code{i
 
 Formalizing the disproof of Marton's 1979 conjecture inside a pure theorem-prover kernel did more than add a seal of mechanical assurance to the August 2026 breakthrough of Huang, Liu, and Liu \cite{HuangLiuLiu2026}. The pressure of kernel-only verification forced simpler mathematics at every layer. Requiring an algebraic proof of the cardinality bound $|\cU| + |\cV| \le |S| + 1$ eliminated calculus and Lagrange multipliers via a clean multiplicative perturbation argument. Enforcing $Y \leftrightarrow Z$ symmetry cut the number of orbits from $83$ classes to $6$, cut the input-shaping lift from two components to one, simplified the two-letter witness from $576$ entries over $10^{12}$ to $10$ parameters over $10^6$, and widened the true two-letter gap by $12.13\times$. Finally, algebraic $q \log q$ cancellation combined with an unverified sigmoid heuristic feeding a verified KL tangent collapsed the branch-and-bound tree by $818\times$ to $5{,}779$ leaves.
 
-Two open directions stand out. First, our Lean proof establishes the existence of a finite counterexample channel $\widetilde{W}_{N,\lambda_N}$ by choosing $N$ sufficiently large in \code{modC2\_twoletter\_disproof.lean}, rather than pinning down the smallest explicit integer $N$ (as \cite{HuangLiuLiu2026} does for their asymmetric channel using a 320-bit MPFR check). Because $M_6$ has a $12.13\times$ larger fixed-input gap and uses only a single shaping component with $c \approx 0.3621$, the minimum alphabet size $3N$ required for an explicit unconstrained counterexample on $M_6$ should be substantially smaller; finding the smallest explicit ternary or low-alphabet unconstrained counterexample remains an attractive problem. Second, the pure-\code{Nat} $2^{32}$-scaled transcendental engine, $q \log q$ cancellation bounds, and 54-bit chunked branch-and-bound checker developed in \code{modD1}--\code{modD2} are completely generic and reusable for formally certifying other non-convex finite-alphabet information inequalities in Lean~4.
+Two open directions stand out. First, our Lean proof establishes the existence of a finite counterexample channel $\widetilde{W}_{N,\lambda_N}$ by choosing $N$ sufficiently large in \code{modC2\_twoletter\_disproof.lean}, rather than pinning down the smallest explicit integer $N$ (as \cite{HuangLiuLiu2026} does for their asymmetric channel using a 320-bit MPFR check). Because $W_{\mathrm{sym}}$ has a $12.13\times$ larger fixed-input gap and uses only a single shaping component with $c \approx 0.3621$, the minimum alphabet size $3N$ required for an explicit unconstrained counterexample on $W_{\mathrm{sym}}$ should be substantially smaller; finding the smallest explicit ternary or low-alphabet unconstrained counterexample remains an attractive problem. Second, the pure-\code{Nat} $2^{32}$-scaled transcendental engine, $q \log q$ cancellation bounds, and 54-bit chunked branch-and-bound checker developed in \code{modD1}--\code{modD2} are completely generic and reusable for formally certifying other non-convex finite-alphabet information inequalities in Lean~4.
 
 \section*{Acknowledgments}
 
-The author thanks the Lean~4 and Mathlib communities, the maintainers of the Open Information Theory Problems and Open Math Agents repositories, and Mian Huang, Yanxiao Liu, and Yi Liu for making their August 2026 preprint and reproducibility artifacts publicly available. Channel discovery, branch-and-bound relaxation engineering, and Lean~4 proof construction were performed with AI assistance from Gemini 4 Neon, with every claim checked independently by the Lean~4 kernel.
+The author thanks the Lean~4 and Mathlib communities, the maintainers of the Open Information Theory Problems and Open Math Agents repositories, and Mian Huang, Yanxiao Liu, and Yi Liu for making their August 2026 preprint and reproducibility artifacts publicly available. Channel discovery, branch-and-bound relaxation engineering, and Lean~4 proof construction were carried out in collaboration with Antigravity (Google DeepMind) powered by Gemini 4 Neon, with every claim checked independently by the Lean~4 kernel.
 
 \bibliographystyle{plain}
 \bibliography{references}
