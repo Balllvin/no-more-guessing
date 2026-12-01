@@ -54,7 +54,7 @@
 \newcommand{\code}[1]{{\small\texttt{#1}}}
 \emergencystretch=1.5em
 
-\title{\textbf{A Pure-Kernel Lean 4 Disproof of Marton's 1979\\ Broadcast Channel Conjecture}}
+\title{\textbf{Strict Suboptimality of Marton's Inner Bound:\\ A Symmetric Counterexample and Formal Proof}}
 
 \author{
   Balllvin\thanks{Pseudonym (not the author's real name). Machine-verified preprint (not yet peer-reviewed by a journal). Discovery of the symmetric channel $W_{\mathrm{sym}}$, tightening of the interval branch-and-bound relaxations, and full formalization in Lean~4 were carried out in collaboration with Antigravity (Google DeepMind) powered by Gemini 4 Neon. All theorems and numerical certificates are verified from scratch inside the Lean~4 kernel (\code{leanprover/lean4:v4.33.1}) with zero external trust assumptions beyond Lean's three standard axioms. Code and preprint: \url{https://github.com/Balllvin/no-more-guessing}; upstream verification artifact: \url{https://github.com/lefttosolve2/open-math-agents/pull/171042}.}
@@ -70,6 +70,8 @@ Whether Marton's 1979 inner bound equals the capacity region of every two-receiv
 
 We construct a new symmetric ternary broadcast channel $W_{\mathrm{sym}}$ with small rational transition entries over denominator $300$, together with a ten-parameter rational two-letter witness $P_{\mathrm{sym}}^{(2)}$ over denominator $10^6$, and formally prove inside the pure Lean~4 kernel that Marton's inner bound is strictly smaller than the capacity region for a finite input-shaped lift of $W_{\mathrm{sym}}$. Relative to \texttt{arXiv:2608.19869}, $W_{\mathrm{sym}}$ achieves a $12.13\times$ larger true two-letter fixed-input separation ($3.431 \times 10^{-5}$ nats continuous, $3.428 \times 10^{-5}$ nats rational) and reduces the global single-letter branch-and-bound certificate by $818\times$ to $5{,}779$ terminal leaves ($11{,}552$ total tree nodes) across six symmetry-reduced classes. Every step, including operational two-letter blocking, a zero-calculus proof of the cardinality bound $|\cU| + |\cV| \le |\cX| + 1$, five-orbit symmetry classification, marginal cutoff, single-component gradient shaping, and $2^{32}$-scaled pure-\code{Nat} interval arithmetic with double-pair $q\log q$ cancellation, is verified from scratch in a single $511.00\,\mathrm{KiB}$ Lean~4 file (\code{itp-broadcast-channel.lean}) in $5.6$ minutes without \code{native\_decide} and using only the standard axioms \code{[propext, Classical.choice, Quot.sound]}.
 \end{abstract}
+
+\newpage
 
 \section{Introduction}
 \label{sec:intro}
